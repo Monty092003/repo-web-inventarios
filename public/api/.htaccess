@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# Redirigir todas las peticiones de API a los archivos correspondientes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# API de movimientos
+# Rutas de API
+RewriteRule ^api/movimientos/?(.*)$ api/movimientos.php?path=$1 [QSA,L]
+RewriteRule ^api/reportes/?(.*)$ api/reportes.php?path=$1 [QSA,L]
+
+# API de utensilios
+RewriteRule ^utensilios(/.*)?$ utensilios.php [QSA,L]
+
+# Otras APIs futuras...

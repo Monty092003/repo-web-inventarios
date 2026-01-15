@@ -1,0 +1,806 @@
+/* Estilos para el Dashboard Principal - Tema CAYEJERO */
+
+/* ========================================
+   Variables CSS - Tema CAYEJERO
+======================================== */
+:root {
+    --cayejero-primary: #FF8C00;
+    --cayejero-dark: #1a1a1a;
+    --cayejero-gold: #FFD700;
+    --cayejero-orange: #FF6B00;
+    --dashboard-success: #28a745;
+    --dashboard-info: #17a2b8;
+    --dashboard-warning: #ffc107;
+    --dashboard-danger: #dc3545;
+    --dashboard-light: #f8f9fa;
+    --dashboard-dark: #2d2d2d;
+    
+    --metric-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    --metric-shadow-hover: 0 8px 15px rgba(255, 140, 0, 0.3);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+/* ========================================
+   Navbar CAYEJERO
+======================================== */
+.navbar.bg-cayejero {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #FF8C00 100%) !important;
+    padding: 1rem 0;
+    min-height: 80px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border-bottom: 3px solid #FF8C00;
+}
+
+.navbar-logo {
+    height: 70px;
+    width: auto;
+    filter: drop-shadow(0 4px 12px rgba(255, 140, 0, 0.6));
+    transition: all 0.3s ease;
+}
+
+.navbar-logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 6px 20px rgba(255, 140, 0, 0.8));
+}
+
+.navbar-title {
+    color: #FFD700;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 
+        2px 2px 0 #000000,
+        -1px -1px 0 #000000,
+        1px -1px 0 #000000,
+        -1px 1px 0 #000000;
+}
+
+.navbar-dark .nav-link {
+    color: #FFD700 !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    padding: 0.7rem 1rem !important;
+}
+
+.navbar-dark .nav-link:hover,
+.navbar-dark .nav-link.active {
+    color: #FF8C00 !important;
+    text-shadow: 0 0 10px rgba(255, 140, 0, 0.8);
+    transform: translateY(-2px);
+}
+
+.navbar-dark .nav-link i {
+    color: #FF8C00;
+    filter: drop-shadow(0 0 5px rgba(255, 140, 0, 0.5));
+}
+
+.dropdown-menu {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border: 2px solid #FF8C00;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.dropdown-item {
+    color: #FFD700 !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 140, 0, 0.2);
+    color: #FF8C00 !important;
+}
+
+.badge.bg-danger {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%) !important;
+}
+
+/* ========================================
+   Layout Base
+======================================== */
+body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2d2d2d 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* ========================================
+   Tarjetas de Métricas - Estilo CAYEJERO
+======================================== */
+.metric-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: var(--border-radius);
+    box-shadow: var(--metric-shadow);
+    transition: var(--transition);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    height: 120px;
+    border: 2px solid rgba(255, 140, 0, 0.3);
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--metric-shadow-hover);
+    border-color: #FF8C00;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--bg-color, #FF8C00), var(--bg-color-end, #FFD700));
+}
+
+/* Gradientes para las métricas */
+.bg-gradient-primary {
+    --bg-color: #FF8C00;
+    --bg-color-end: #FFD700;
+    background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-color-end) 100%);
+}
+
+.bg-gradient-success {
+    --bg-color: #28a745;
+    --bg-color-end: #20c997;
+    background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-color-end) 100%);
+}
+
+.bg-gradient-warning {
+    --bg-color: #ffc107;
+    --bg-color-end: #FF8C00;
+    background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-color-end) 100%);
+}
+
+.metric-card h3 {
+    color: #FFD700 !important;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.metric-card p {
+    color: #FFD700 !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.metric-card .metric-icon i {
+    color: #FF8C00;
+    filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.6));
+}
+
+.bg-gradient-info {
+    --bg-color: #17a2b8;
+    --bg-color-end: #138496;
+    background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-color-end) 100%);
+}
+
+.metric-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.metric-content {
+    flex-grow: 1;
+    color: white;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.metric-label {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.125rem;
+    opacity: 0.95;
+}
+
+.metric-sublabel {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.metric-trend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.25rem;
+}
+
+/* ========================================
+   Cards del Dashboard
+======================================== */
+.dashboard-card {
+    border-radius: var(--border-radius);
+    box-shadow: var(--metric-shadow);
+    transition: var(--transition);
+    border: none;
+    background: white;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--metric-shadow-hover);
+}
+
+.dashboard-card .card-header {
+    background: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+    font-weight: 600;
+    color: #495057;
+    border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+
+/* ========================================
+   Top Utensilios
+======================================== */
+.rank-badge {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rank-number {
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.utensilio-name {
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+.usage-percentage {
+    text-align: right;
+}
+
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #f1f3f4;
+    transition: var(--transition);
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+
+/* ========================================
+   Timeline de Actividad
+======================================== */
+.timeline {
+    position: relative;
+    padding-left: 0;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 1rem 0 1rem 3rem;
+    border-left: 2px solid #e9ecef;
+}
+
+.timeline-item:last-child {
+    border-left: none;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -11px;
+    top: 1.25rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.75rem;
+}
+
+.timeline-title {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-description {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-meta {
+    font-size: 0.8rem;
+}
+
+/* ========================================
+   Acciones Rápidas
+======================================== */
+.quick-action-card {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--metric-shadow);
+    transition: var(--transition);
+    border: 2px solid transparent;
+    height: 100%;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--metric-shadow-hover);
+    border-color: #007bff;
+    text-decoration: none !important;
+}
+
+.quick-action-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.quick-action-content h6 {
+    margin-bottom: 0.25rem;
+    color: #495057;
+    font-weight: 600;
+}
+
+.quick-action-content small {
+    color: #6c757d;
+}
+
+/* ========================================
+   Gráficos
+======================================== */
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+#movimientosChart {
+    max-height: 300px;
+}
+
+/* ========================================
+   Alertas Mejoradas
+======================================== */
+.alert-sm {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    color: #856404;
+    border-left: 4px solid #ffc107;
+}
+
+/* ========================================
+   Selectores de Período
+======================================== */
+.btn-check:checked + .btn-outline-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border-color: #007bff;
+}
+
+/* ========================================
+   Modales
+======================================== */
+.modal-content {
+    border-radius: var(--border-radius);
+    border: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    border-bottom: none;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+/* ========================================
+   Animaciones
+======================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+/* ========================================
+   Loading States
+======================================== */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.metric-card.loading .metric-value,
+.metric-card.loading .metric-label {
+    background: #e9ecef;
+    color: transparent;
+    border-radius: 4px;
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+@media (max-width: 768px) {
+    .metric-card {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        padding: 1rem;
+    }
+    
+    .metric-icon {
+        margin-right: 0;
+        margin-bottom: 0.75rem;
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .metric-value {
+        font-size: 1.75rem;
+    }
+    
+    .timeline-item {
+        padding-left: 2.5rem;
+    }
+    
+    .timeline-marker {
+        left: -9px;
+        width: 16px;
+        height: 16px;
+        font-size: 0.6rem;
+    }
+    
+    .quick-action-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem 0.75rem;
+    }
+    
+    .quick-action-icon {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    .metric-card {
+        margin-bottom: 1rem;
+    }
+    
+    .btn-toolbar .btn-group {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .chart-container {
+        height: 250px;
+    }
+    
+    .timeline-item {
+        padding: 0.75rem 0 0.75rem 2rem;
+    }
+}
+
+/* ========================================
+   Estados Especiales
+======================================== */
+.metric-card.critical {
+    border-left: 4px solid var(--dashboard-danger);
+}
+
+.metric-card.warning {
+    border-left: 4px solid var(--dashboard-warning);
+}
+
+.metric-card.success {
+    border-left: 4px solid var(--dashboard-success);
+}
+
+.metric-card.info {
+    border-left: 4px solid var(--dashboard-info);
+}
+
+/* ========================================
+   Utilidades
+======================================== */
+.text-gradient {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.shadow-custom {
+    box-shadow: var(--metric-shadow) !important;
+}
+
+.shadow-custom-hover:hover {
+    box-shadow: var(--metric-shadow-hover) !important;
+}
+
+.border-gradient {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #007bff, #0056b3) border-box;
+}
+
+/* ========================================
+   Estilos Globales CAYEJERO
+======================================== */
+
+/* Cards generales */
+.card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+    border: 2px solid rgba(255, 140, 0, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    color: #FFD700;
+}
+
+.card-body {
+    background: transparent !important;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #FF8C00 0%, #FFD700 100%);
+    color: #000000;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: none;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.card-title {
+    color: #FFD700;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Botones */
+.btn-primary {
+    background: linear-gradient(135deg, #FF8C00 0%, #FF6B00 100%);
+    border: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    border: none;
+}
+
+/* Tablas */
+.table {
+    color: #FFD700;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #FFD700;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 2px solid #FF8C00;
+}
+
+.table tbody tr {
+    background: #1a1a1a !important;
+    border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.table tbody tr:nth-child(even) {
+    background: #2d2d2d !important;
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 140, 0, 0.3) !important;
+    transform: scale(1.01);
+}
+
+.table tbody td {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* Títulos */
+h1, h2, h3, h4, h5, h6 {
+    color: #FFD700;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.titulo-principal {
+    color: #FFD700 !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 
+        2px 2px 0 #000000,
+        -1px -1px 0 #000000,
+        1px -1px 0 #000000,
+        -1px 1px 0 #000000;
+}
+
+.titulo-principal i {
+    color: #FF8C00;
+    filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.6));
+}
+
+/* Text muted */
+.text-muted {
+    color: #cccccc !important;
+}
+
+/* Action Cards */
+.action-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.action-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(255, 140, 0, 0.4) !important;
+}
+
+.elegant-card {
+    transition: all 0.3s ease;
+}
+
+.elegant-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ========================================
+   Print Styles
+======================================== */
+@media print {
+    .btn, .modal, .navbar {
+        display: none !important;
+    }
+    
+    .dashboard-card,
+    .metric-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        break-inside: avoid;
+        margin-bottom: 1rem;
+    }
+    
+    .metric-card {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .metric-icon {
+        background: #f8f9fa !important;
+        color: #495057 !important;
+    }
+}

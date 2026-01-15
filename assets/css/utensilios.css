@@ -1,0 +1,485 @@
+/* Estilos para el módulo de utensilios - Tema CAYEJERO */
+
+/* FORZAR FONDO OSCURO EN TODO EL MÓDULO */
+body {
+    background: #0a0a0a !important;
+}
+
+.container-fluid {
+    background: #0a0a0a !important;
+}
+
+.card {
+    background: #1a1a1a !important;
+    border: 2px solid rgba(255, 140, 0, 0.3) !important;
+}
+
+.card-body {
+    background: #1a1a1a !important;
+}
+
+.card-header {
+    background: linear-gradient(135deg, rgba(255, 140, 0, 0.3) 0%, rgba(255, 215, 0, 0.3) 100%) !important;
+    color: #FFD700 !important;
+    border-bottom: 2px solid #FF8C00 !important;
+}
+
+/* Títulos y textos */
+h1, h2, h3, h4, h5, h6 {
+    color: #FFD700 !important;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+label, .form-label {
+    color: #FFD700 !important;
+    font-weight: 600;
+}
+
+p, span, small, .text-muted {
+    color: #e0e0e0 !important;
+}
+
+/* Alertas y badges */
+.alert {
+    background: rgba(26, 26, 26, 0.8) !important;
+    border: 2px solid rgba(255, 140, 0, 0.3) !important;
+    color: #ffffff !important;
+}
+
+.badge {
+    font-weight: 700;
+}
+
+/* FORZAR FONDO OSCURO EN TODA LA TABLA */
+.table,
+.table tbody,
+.table tbody tr {
+    background: #1a1a1a !important;
+}
+
+.table tbody tr td,
+.table tbody tr th,
+.table thead tr th {
+    color: #ffffff !important;
+    background: transparent !important;
+}
+
+/* Filtros */
+.filter-section {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid rgba(255, 140, 0, 0.3);
+}
+
+.card-header h5 {
+    color: #FFD700;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #FFD700;
+}
+
+.form-control,
+.form-select {
+    background: rgba(45, 45, 45, 0.6);
+    border: 2px solid rgba(255, 140, 0, 0.4);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #FF8C00;
+    box-shadow: 0 0 0 0.2rem rgba(255, 140, 0, 0.25);
+    background: rgba(255, 140, 0, 0.15);
+}
+
+/* Tabla de utensilios */
+.table {
+    background: transparent;
+}
+
+.table th {
+    font-weight: 700;
+    border-bottom: 2px solid #FF8C00;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+    background-color: #1a1a1a !important;
+    border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #2d2d2d !important;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(255, 140, 0, 0.3) !important;
+    transform: translateY(-1px);
+}
+
+.table tbody td {
+    color: #ffffff !important;
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+/* IDs y nombres destacados */
+.table tbody td:first-child {
+    color: #FF8C00 !important;
+    font-weight: 700;
+}
+
+.table tbody td:nth-child(2) {
+    color: #FFD700 !important;
+    font-weight: 600;
+}
+
+/* Tarjetas de utensilios */
+.utensilio-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid rgba(255, 140, 0, 0.3);
+}
+
+.utensilio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.4);
+    border-color: #FF8C00;
+}
+
+/* Badges personalizados */
+.badge {
+    font-size: 0.85em;
+    font-weight: 600;
+    padding: 0.5em 0.75em;
+}
+
+.badge-secondary {
+    background: linear-gradient(135deg, #5a6268 0%, #4a5056 100%) !important;
+    color: #ffffff;
+}
+
+.badge-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+    color: #ffffff;
+}
+
+.badge-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #FF8C00 100%) !important;
+    color: #000000;
+    font-weight: 700;
+}
+
+.badge-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+    color: #ffffff;
+}
+
+/* Textos dentro de la tabla */
+.table .text-muted {
+    color: #e0e0e0 !important;
+    font-weight: 500;
+}
+
+.table .text-success {
+    color: #4caf50 !important;
+    font-weight: 600;
+}
+
+.table small {
+    color: #e0e0e0 !important;
+    font-weight: 500;
+}
+
+.table td p,
+.table td span,
+.table td div {
+    color: #ffffff !important;
+}
+
+/* Progress bars */
+.progress {
+    background-color: rgba(45, 45, 45, 0.6);
+    border-radius: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+/* Botones de acción */
+.btn-group .btn {
+    transition: all 0.2s ease;
+}
+
+.btn-outline-info:hover {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, #FF6B00 0%, #FF8C00 100%);
+    border-color: #FF8C00;
+}
+
+.btn-outline-danger:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+/* Vista de tarjetas vs tabla */
+.btn-check:checked + .btn {
+    background: linear-gradient(135deg, #FF8C00 0%, #FF6B00 100%);
+    border-color: #007bff;
+}
+
+/* Alertas de stock */
+.text-danger {
+    color: #dc3545 !important;
+}
+
+.text-success {
+    color: #28a745 !important;
+}
+
+/* Estados de utensilios */
+.bg-success {
+    background-color: #28a745 !important;
+}
+
+.bg-info {
+    background-color: #17a2b8 !important;
+}
+
+.bg-warning {
+    background-color: #ffc107 !important;
+    color: #212529 !important;
+}
+
+.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+/* Navbar activo */
+.navbar-nav .nav-link.active {
+    background-color: rgba(255,255,255,0.15);
+    border-radius: 5px;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .btn-group .btn {
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .utensilio-card {
+        margin-bottom: 1rem;
+    }
+    
+    .card-body .row.text-center {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .card-header .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .card-header .btn-group .btn {
+        border-radius: 0.375rem !important;
+        margin-bottom: 0.25rem;
+    }
+}
+
+/* Estados específicos */
+.stock-critico {
+    background-color: rgba(220, 53, 69, 0.15) !important;
+    border-left: 4px solid #dc3545;
+}
+
+.stock-bajo {
+    background-color: rgba(255, 193, 7, 0.15) !important;
+    border-left: 4px solid #ffc107;
+}
+
+.stock-normal {
+    background-color: rgba(40, 167, 69, 0.15) !important;
+    border-left: 4px solid #28a745;
+}
+
+/* Tooltips personalizados */
+.tooltip-inner {
+    background-color: #343a40;
+    color: white;
+    border-radius: 6px;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Empty states */
+.empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #FFD700;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #FF8C00;
+    filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.5));
+}
+
+/* Notificaciones */
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* Animaciones de alerta de stock */
+.stock-alert-critical {
+    animation: pulse-red 2s infinite;
+    font-weight: bold !important;
+}
+
+.stock-alert-warning {
+    animation: pulse-orange 2s infinite;
+    font-weight: bold !important;
+}
+
+@keyframes pulse-red {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; color: #dc3545; }
+}
+
+@keyframes pulse-orange {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; color: #FF8C00; }
+}
+
+.row-stock-critical {
+    background-color: rgba(220, 53, 69, 0.25) !important;
+    border-left: 4px solid #dc3545;
+}
+
+.row-stock-warning {
+    background-color: rgba(255, 140, 0, 0.25) !important;
+    border-left: 4px solid #FF8C00;
+}
+
+.row-stock-critical td,
+.row-stock-warning td {
+    color: #ffffff !important;
+}
+
+/* Resaltado de búsqueda */
+.search-highlight {
+    background: #FFD700;
+    color: #000000;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-weight: 700;
+}
+
+/* Contador de resultados */
+.results-info {
+    background: rgba(255, 140, 0, 0.2);
+    border-left: 4px solid #FF8C00;
+    padding: 0.75rem 1rem;
+    border-radius: 0 0.375rem 0.375rem 0;
+    margin-bottom: 1rem;
+    color: #FFD700;
+    font-weight: 600;
+}
+
+/* Input groups */
+.input-group-text {
+    background: rgba(45, 45, 45, 0.6);
+    border: 2px solid rgba(255, 140, 0, 0.4);
+    color: #FF8C00;
+}
+
+/* Kbd styling */
+kbd {
+    background-color: rgba(255, 140, 0, 0.2);
+    border: 1px solid #FF8C00;
+    border-radius: 0.25rem;
+    color: #FFD700;
+    font-size: 0.875em;
+    padding: 0.1875rem 0.375rem;
+    font-weight: 600;
+}
+
+/* Border utilities */
+.border-bottom {
+    border-bottom: 2px solid rgba(255, 140, 0, 0.3) !important;
+}
+
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dropdown-header {
+    font-weight: 600;
+    color: #495057;
+}

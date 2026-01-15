@@ -1,0 +1,27 @@
+# Configuración simple - Solo archivos estáticos
+Options -Indexes
+
+# Permitir acceso a archivos PHP
+<Files "*.php">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+# Configuraciones de seguridad
+<Files "*.php">
+    Order Deny,Allow
+    Allow from all
+</Files>
+
+# Prevenir acceso a archivos de configuración
+<Files "config.php">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# Headers de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>

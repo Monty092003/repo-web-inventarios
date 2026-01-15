@@ -1,0 +1,40 @@
+# Archivos de configuración sensibles
+config/config.php
+
+# Caché
+src/cache/*.ser
+*.cache
+
+# Logs
+*.log
+
+# Archivos temporales
+temp_*.php
+*.tmp
+
+# Dependencias (si usas Composer)
+vendor/
+composer.lock
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Base de datos
+*.sql.backup
+*.db
+
+# Azure
+.azure/
+
+# Node modules (si los usas)
+node_modules/
+package-lock.json

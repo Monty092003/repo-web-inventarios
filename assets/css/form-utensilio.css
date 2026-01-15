@@ -1,0 +1,473 @@
+/* 
+ * Estilos para formularios de utensilios - Tema CAYEJERO
+ * Sistema de Inventario de Utensilios de Cocina
+ */
+
+/* Variables CSS - Tema CAYEJERO */
+:root {
+    --cayejero-primary: #FF8C00;
+    --cayejero-gold: #FFD700;
+    --cayejero-dark: #1a1a1a;
+    --cayejero-darker: #0a0a0a;
+    --cayejero-gray: #2d2d2d;
+    --border-radius: 15px;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    --box-shadow-lg: 0 8px 25px rgba(255, 140, 0, 0.4);
+}
+
+/* Fondo general */
+html, body {
+    background-color: var(--cayejero-darker) !important;
+    min-height: 100vh;
+}
+
+.container-fluid, .container {
+    background-color: var(--cayejero-darker) !important;
+}
+
+/* Contenedor principal del formulario */
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Estilos de tarjetas */
+.card {
+    background-color: var(--cayejero-dark) !important;
+    background-image: none !important;
+    border: 2px solid rgba(255, 140, 0, 0.3) !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--box-shadow) !important;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--box-shadow-lg) !important;
+}
+
+.card-body {
+    background-color: var(--cayejero-dark) !important;
+    background-image: none !important;
+}
+
+/* Header de la tarjeta */
+.card-header {
+    background: linear-gradient(135deg, rgba(255, 140, 0, 0.3) 0%, rgba(255, 215, 0, 0.3) 100%) !important;
+    border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+    border: none !important;
+    border-bottom: 2px solid var(--cayejero-primary) !important;
+    padding: 1.25rem;
+    color: var(--cayejero-gold) !important;
+}
+
+.card-header h5, .card-header h4, .card-header h3 {
+    font-weight: 800 !important;
+    margin-bottom: 0;
+    color: var(--cayejero-gold) !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Cuerpo de la tarjeta */
+.card-body {
+    padding: 2rem;
+}
+
+/* Secciones del formulario */
+.section-divider {
+    margin: 2.5rem 0 1.5rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #e9ecef;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.section-divider i {
+    width: 20px;
+    text-align: center;
+    margin-right: 0.5rem;
+}
+
+/* Campos de formulario */
+.form-label {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 0.5rem;
+}
+
+.form-label .text-danger {
+    font-size: 0.875rem;
+}
+
+.form-control, .form-select {
+    border: 2px solid #e9ecef;
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+    transform: translateY(-1px);
+}
+
+.form-control.is-invalid, .form-select.is-invalid {
+    border-color: var(--danger-color);
+    animation: shake 0.5s ease-in-out;
+}
+
+.form-control.is-valid, .form-select.is-valid {
+    border-color: var(--success-color);
+}
+
+/* Placeholders */
+.form-control::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+}
+
+/* Input groups */
+.input-group .input-group-text {
+    background-color: var(--light-color);
+    border: 2px solid #e9ecef;
+    border-right: none;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+.input-group .form-control {
+    border-left: none;
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: var(--primary-color);
+}
+
+/* Botones */
+.btn {
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), #084298);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #084298, #052c65);
+    box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-outline-secondary {
+    color: var(--dark-color);
+    border-color: #6c757d;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+.btn-outline-warning {
+    color: #b45309;
+    border-color: var(--warning-color);
+}
+
+.btn-outline-warning:hover {
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+    color: var(--dark-color);
+}
+
+/* Estados de validación */
+.invalid-feedback {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--danger-color);
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
+
+.valid-feedback {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--success-color);
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
+
+/* Form text */
+.form-text {
+    font-size: 0.825rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+}
+
+/* Breadcrumb personalizado */
+.breadcrumb {
+    background-color: transparent;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.breadcrumb-item a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: #084298;
+    text-decoration: underline;
+}
+
+.breadcrumb-item.active {
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+/* Alertas */
+.alert {
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid var(--danger-color);
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border-left: 4px solid var(--success-color);
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #664d03;
+    border-left: 4px solid var(--warning-color);
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #055160;
+    border-left: 4px solid var(--info-color);
+}
+
+/* Sección de consejos */
+.card.bg-light {
+    background-color: #f8f9fa !important;
+    border: 1px solid #e9ecef;
+}
+
+.card.bg-light .card-body {
+    padding: 1.5rem;
+}
+
+.card.bg-light h6 {
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.card.bg-light ul li {
+    color: #495057;
+    font-size: 0.9rem;
+}
+
+.card.bg-light .fas.fa-check {
+    width: 16px;
+}
+
+/* Valor total */
+#valorTotal {
+    font-size: 1.1rem;
+    color: var(--success-color) !important;
+    background-color: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1rem;
+}
+
+/* Spinner en botón */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Animaciones */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Loading states */
+.loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .section-divider {
+        margin: 2rem 0 1rem 0;
+    }
+    
+    .btn {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.9rem;
+    }
+    
+    .form-control, .form-select {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Botones en mobile apilados */
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .d-flex.justify-content-between > div {
+        display: flex;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .btn {
+        font-size: 0.875rem;
+        padding: 0.5rem 1rem;
+    }
+    
+    /* Botones en mobile ocupar todo el ancho */
+    .d-flex.justify-content-between > div {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .d-flex.justify-content-between > div .btn {
+        width: 100%;
+    }
+}
+
+/* Estados específicos para campos */
+.field-required {
+    position: relative;
+}
+
+.field-required .form-label::after {
+    content: " *";
+    color: var(--danger-color);
+}
+
+/* Datalist styling */
+datalist {
+    display: none;
+}
+
+/* Custom checkbox y radio */
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Progress bar si se necesita */
+.progress {
+    height: 0.5rem;
+    border-radius: var(--border-radius);
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    background-color: var(--primary-color);
+    border-radius: var(--border-radius);
+}
+
+/* Tooltips personalizados */
+.tooltip-inner {
+    background-color: var(--dark-color);
+    color: white;
+    border-radius: var(--border-radius);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+/* Estados hover para elementos interactivos */
+.form-control:hover:not(:focus):not(:disabled) {
+    border-color: #b8c5d1;
+}
+
+.form-select:hover:not(:focus):not(:disabled) {
+    border-color: #b8c5d1;
+}
+
+/* Separadores visuales */
+hr {
+    margin: 2rem 0;
+    opacity: 0.25;
+    border-top: 2px solid var(--primary-color);
+}

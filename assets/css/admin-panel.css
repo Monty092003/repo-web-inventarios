@@ -1,0 +1,610 @@
+/* Estilos para el Panel de Administración del Sistema */
+
+/* ========================================
+   Variables Específicas del Admin Panel
+======================================== */
+:root {
+    --admin-primary: #2c3e50;
+    --admin-secondary: #34495e;
+    --admin-success: #27ae60;
+    --admin-warning: #f39c12;
+    --admin-danger: #e74c3c;
+    --admin-info: #3498db;
+    
+    --health-excellent: #27ae60;
+    --health-good: #2ecc71;
+    --health-warning: #f39c12;
+    --health-critical: #e74c3c;
+    
+    --admin-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --admin-shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.15);
+    --admin-border-radius: 12px;
+}
+
+/* ========================================
+   Layout Principal
+======================================== */
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+/* ========================================
+   Cards de Administración
+======================================== */
+.admin-card {
+    border: none;
+    border-radius: var(--admin-border-radius);
+    box-shadow: var(--admin-shadow);
+    transition: all 0.3s ease;
+    background: white;
+    overflow: hidden;
+}
+
+.admin-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--admin-shadow-hover);
+}
+
+.admin-card .card-header {
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+}
+
+.admin-card .card-body {
+    padding: 1.5rem;
+}
+
+/* ========================================
+   Health Cards - Métricas de Salud
+======================================== */
+.health-card {
+    background: white;
+    border-radius: var(--admin-border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--admin-shadow);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.health-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--admin-shadow-hover);
+}
+
+.health-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.health-content {
+    flex-grow: 1;
+}
+
+.health-content h6 {
+    margin-bottom: 0.5rem;
+    color: var(--admin-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.health-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--admin-primary);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.health-card small {
+    font-size: 0.8rem;
+}
+
+/* Estados de salud */
+.health-excellent .health-value {
+    color: var(--health-excellent);
+}
+
+.health-good .health-value {
+    color: var(--health-good);
+}
+
+.health-warning .health-value {
+    color: var(--health-warning);
+}
+
+.health-critical .health-value {
+    color: var(--health-critical);
+}
+
+/* ========================================
+   Métricas de Rendimiento
+======================================== */
+.metric-item {
+    text-align: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.metric-item:hover {
+    background: #e9ecef;
+    transform: translateY(-2px);
+}
+
+.metric-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--admin-primary);
+    margin-top: 0.5rem;
+}
+
+/* ========================================
+   Panel de Control
+======================================== */
+.control-group {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.control-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.control-title {
+    color: var(--admin-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================
+   Eventos de Seguridad
+======================================== */
+.security-events {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.security-event {
+    padding: 0.75rem;
+    border-left: 4px solid #dee2e6;
+    margin-bottom: 0.75rem;
+    background: #f8f9fa;
+    border-radius: 0 6px 6px 0;
+    transition: all 0.3s ease;
+}
+
+.security-event:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.security-event.critical {
+    border-left-color: var(--admin-danger);
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.security-event.warning {
+    border-left-color: var(--admin-warning);
+    background: rgba(243, 156, 18, 0.1);
+}
+
+.security-event.info {
+    border-left-color: var(--admin-info);
+    background: rgba(52, 152, 219, 0.1);
+}
+
+.security-event-title {
+    font-weight: 600;
+    color: var(--admin-primary);
+    margin-bottom: 0.25rem;
+}
+
+.security-event-details {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.25rem;
+}
+
+.security-event-time {
+    font-size: 0.75rem;
+    color: #999;
+}
+
+/* ========================================
+   Recomendaciones
+======================================== */
+.recommendation-item {
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.recommendation-item:hover {
+    border-color: var(--admin-info);
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+}
+
+.recommendation-item.high-priority {
+    border-left: 4px solid var(--admin-danger);
+}
+
+.recommendation-item.medium-priority {
+    border-left: 4px solid var(--admin-warning);
+}
+
+.recommendation-item.low-priority {
+    border-left: 4px solid var(--admin-info);
+}
+
+.recommendation-title {
+    font-weight: 600;
+    color: var(--admin-primary);
+    margin-bottom: 0.5rem;
+}
+
+.recommendation-description {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.recommendation-action {
+    font-size: 0.8rem;
+    color: var(--admin-info);
+    font-style: italic;
+}
+
+/* ========================================
+   Información del Sistema
+======================================== */
+.system-info-item {
+    padding: 1rem;
+    border-radius: 8px;
+    background: #f8f9fa;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.system-info-item:hover {
+    background: #e9ecef;
+    transform: translateY(-2px);
+}
+
+.system-info-item strong {
+    display: block;
+    color: var(--admin-primary);
+    margin-bottom: 0.25rem;
+}
+
+/* ========================================
+   Gráficos
+======================================== */
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-top: 1rem;
+}
+
+/* ========================================
+   Estados y Alertas
+======================================== */
+.status-excellent {
+    color: var(--health-excellent);
+    background: rgba(39, 174, 96, 0.1);
+    border: 1px solid rgba(39, 174, 96, 0.3);
+}
+
+.status-good {
+    color: var(--health-good);
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.status-warning {
+    color: var(--health-warning);
+    background: rgba(243, 156, 18, 0.1);
+    border: 1px solid rgba(243, 156, 18, 0.3);
+}
+
+.status-critical {
+    color: var(--health-critical);
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+/* ========================================
+   Botones Especializados
+======================================== */
+.btn-admin {
+    background: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-admin:hover {
+    background: linear-gradient(135deg, var(--admin-secondary), var(--admin-primary));
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--admin-shadow);
+}
+
+.btn-outline-admin {
+    border: 2px solid var(--admin-primary);
+    color: var(--admin-primary);
+    background: transparent;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-admin:hover {
+    background: var(--admin-primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   Loading States
+======================================== */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    border-radius: var(--admin-border-radius);
+}
+
+.loading-spinner {
+    width: 3rem;
+    height: 3rem;
+    border: 0.3rem solid rgba(44, 62, 80, 0.2);
+    border-top-color: var(--admin-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   Progress Bars
+======================================== */
+.progress-admin {
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(44, 62, 80, 0.1);
+    overflow: hidden;
+}
+
+.progress-bar-admin {
+    background: linear-gradient(90deg, var(--admin-primary), var(--admin-info));
+    transition: width 0.6s ease;
+}
+
+/* ========================================
+   Badges Especiales
+======================================== */
+.badge-admin {
+    background: var(--admin-primary);
+    color: white;
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+}
+
+.badge-excellent {
+    background: var(--health-excellent);
+}
+
+.badge-good {
+    background: var(--health-good);
+}
+
+.badge-warning {
+    background: var(--health-warning);
+}
+
+.badge-critical {
+    background: var(--health-critical);
+}
+
+/* ========================================
+   Animaciones
+======================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slideInLeft {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+@media (max-width: 768px) {
+    .health-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+    
+    .health-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .health-value {
+        font-size: 1.5rem;
+    }
+    
+    .metric-item {
+        margin-bottom: 1rem;
+    }
+    
+    .chart-container {
+        height: 250px;
+    }
+    
+    .system-info-item {
+        text-align: center;
+    }
+    
+    .btn-toolbar {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .btn-group {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    .health-card {
+        margin-bottom: 1rem;
+    }
+    
+    .admin-card .card-body {
+        padding: 1rem;
+    }
+    
+    .metric-value {
+        font-size: 1.3rem;
+    }
+    
+    .security-events {
+        max-height: 300px;
+    }
+}
+
+/* ========================================
+   Tema Oscuro (Opcional)
+======================================== */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        color: white;
+    }
+    
+    .admin-card {
+        background: #34495e;
+        color: white;
+    }
+    
+    .health-card {
+        background: #34495e;
+        color: white;
+    }
+    
+    .metric-item {
+        background: #2c3e50;
+        color: white;
+    }
+    
+    .security-event {
+        background: #2c3e50;
+        color: white;
+    }
+    
+    .system-info-item {
+        background: #2c3e50;
+        color: white;
+    }
+}
+
+/* ========================================
+   Utilidades Específicas
+======================================== */
+.text-admin {
+    color: var(--admin-primary) !important;
+}
+
+.bg-admin {
+    background-color: var(--admin-primary) !important;
+}
+
+.border-admin {
+    border-color: var(--admin-primary) !important;
+}
+
+.shadow-admin {
+    box-shadow: var(--admin-shadow) !important;
+}
+
+.rounded-admin {
+    border-radius: var(--admin-border-radius) !important;
+}
