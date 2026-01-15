@@ -44,18 +44,17 @@ try {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movimientos de Inventario - <?php echo APP_NAME; ?></title>
-    <meta name="csrf-token" content="<?php echo $authService->getCSRFToken(); ?>">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="<?php echo ASSETS_URL; ?>/css/movimientos.css" rel="stylesheet">
-</head>
-<body>
+<?php 
+$pageTitle = 'Movimientos de Inventario - <?php echo APP_NAME; ?>';
+
+
+
+$additionalJS = array (
+  0 => 'movimientos.js',
+);
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include VIEWS_PATH . '/partials/navbar.php'; ?>
 
@@ -507,11 +506,4 @@ try {
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        const BASE_URL = '<?php echo BASE_URL; ?>';
-        const USUARIO_PUEDE_GESTIONAR = <?php echo $usuario->puedeGestionar('movimientos') ? 'true' : 'false'; ?>;
-    </script>
-    <script src="<?php echo ASSETS_URL; ?>/js/movimientos.js"></script>
-</body>
-</html>
+    <?php include __DIR__ . '/../partials/footer.php'; ?>

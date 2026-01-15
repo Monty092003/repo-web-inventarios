@@ -5,24 +5,20 @@
 
 // Verificar autenticación
 if (!isset($_SESSION['usuario_id'])) {
-    header('Location: /app-web-Enciso/public/login');
-    exit;
+    redirect('login');
 }
 
 // Obtener ID del utensilio
 $utensilio_id = $_GET['id'] ?? null;
 if (!$utensilio_id) {
     $_SESSION['error'] = 'ID de utensilio no válido';
-    header('Location: /app-web-Enciso/public/inventario');
-    exit;
+    redirect('inventario');
 }
 
 try {
-    $pdo = new PDO("mysql:host=localhost;dbname=inventario_utensilios;charset=utf8mb4", 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
     // Obtener datos del utensilio
-    $stmt = $pdo->prepare("SELECT * FROM utensilios WHERE id = ?");
+    $stmt = db()->prepare("SELECT * FROM utensilios WHERE id = ?");
     $stmt->execute([$utensilio_id]);
     $utensilio = $stmt->fetch(PDO::FETCH_ASSOC);
     
@@ -46,7 +42,7 @@ try {
         }
         
         // Actualizar información del utensilio (NO cantidades de inventario)
-        $stmt = $pdo->prepare("UPDATE utensilios SET nombre = ?, descripcion = ?, categoria = ?, ubicacion = ?, cantidad_minima = ?, estado = ? WHERE id = ?");
+        $stmt = db()->prepare("UPDATE utensilios SET nombre = ?, descripcion = ?, categoria = ?, ubicacion = ?, cantidad_minima = ?, estado = ? WHERE id = ?");
         $stmt->execute([$nombre, $descripcion, $categoria, $ubicacion, $cantidad_minima, $estado, $utensilio_id]);
         
         $_SESSION['success'] = 'Información del utensilio actualizada exitosamente (para cambiar cantidades use "Ajustar Stock")';
@@ -59,57 +55,14 @@ try {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Utensilio - Sistema CAYEJERO</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="../../assets/css/dashboard.css?v=20251210003" rel="stylesheet">
-    <link href="../../assets/css/utensilios.css?v=20251210003" rel="stylesheet">
-    <link href="../../assets/css/form-utensilio.css?v=20251210003" rel="stylesheet">
-    <style>
-        /* CAYEJERO - Forzar tema oscuro */
-        body, html { background: #0a0a0a !important; }
-        .container-fluid { background: #0a0a0a !important; }
-        
-        /* Navbar */
-        .navbar { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important; border-bottom: 3px solid #FF8C00 !important; min-height: 80px !important; }
-        .navbar-logo { height: 70px !important; filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.5)); }
-        .navbar .nav-link { color: #FFD700 !important; font-weight: 600 !important; transition: all 0.3s; }
-        .navbar .nav-link:hover { color: #FF8C00 !important; transform: translateY(-2px); }
-        .navbar .nav-link i { color: #FF8C00 !important; }
-        
-        /* Cards */
-        .card { background: #1a1a1a !important; border: 2px solid rgba(255, 140, 0, 0.3) !important; }
-        .card-body { background: #1a1a1a !important; }
-        .card-header { background: linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(255, 215, 0, 0.3)) !important; color: #FFD700 !important; border-bottom: 2px solid #FF8C00 !important; }
-        
-        /* Textos */
-        h1, h2, h3, h4, h5, h6 { color: #FFD700 !important; font-weight: 800 !important; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); }
-        label, .form-label { color: #FFD700 !important; font-weight: 600 !important; }
-        p, span, small, .text-muted { color: #e0e0e0 !important; }
-        
-        /* Formularios */
-        .form-control, .form-select { background: rgba(45, 45, 45, 0.8) !important; border: 2px solid rgba(255, 140, 0, 0.4) !important; color: #fff !important; }
-        .form-control:focus, .form-select:focus { background: rgba(255, 140, 0, 0.15) !important; border-color: #FF8C00 !important; color: #fff !important; }
-        
-        /* Opciones del select */
-        select option { background: #1a1a1a !important; color: #FFD700 !important; font-weight: 600; }
-        select option:checked { background: #FF8C00 !important; color: #000 !important; }
-        
-        /* Alertas */
-        .alert { background: rgba(26, 26, 26, 0.9) !important; border: 2px solid rgba(255, 140, 0, 0.3) !important; color: #fff !important; }
-        
-        /* Botones */
-        .btn-primary { background: linear-gradient(135deg, #FF8C00, #FFD700) !important; border: none !important; color: #000 !important; font-weight: 700 !important; }
-        .btn-secondary { background: #5a6268 !important; color: #fff !important; }
-        .badge { background: linear-gradient(135deg, #0d6efd, #0a58ca) !important; }
-    </style>
-</head>
-<body>
+<?php 
+$pageTitle = 'Editar Utensilio - Sistema CAYEJERO';
+
+
+
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include __DIR__ . '/../partials/navbar-simple.php'; ?>
     
@@ -238,6 +191,4 @@ try {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <?php include __DIR__ . '/../partials/footer.php'; ?>

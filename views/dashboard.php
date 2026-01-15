@@ -27,19 +27,19 @@ try {
 $pageTitle = 'Dashboard Principal';
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $pageTitle; ?> - <?php echo APP_NAME; ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="<?php echo BASE_URL; ?>/assets/css/app.css" rel="stylesheet">
-    <link href="<?php echo BASE_URL; ?>/assets/css/dashboard.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
+<?php 
+$pageTitle = '<?php echo $pageTitle; ?> - <?php echo APP_NAME; ?>';
+
+
+
+$additionalJS = array (
+  0 => 'dashboard.js',
+  1 => 'bootstrap.bundle.min.js',
+  2 => 'dashboard.js',
+);
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include 'partials/navbar.php'; ?>
 
@@ -417,29 +417,7 @@ $pageTitle = 'Dashboard Principal';
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="<?php echo BASE_URL; ?>/assets/js/dashboard.js"></script>
-    
-    <script>
-        // Configuración inicial
-        const DASHBOARD_CONFIG = {
-            baseUrl: '<?php echo BASE_URL; ?>',
-            chartData: <?php echo json_encode($graficos); ?>,
-            metricas: <?php echo json_encode($metricas); ?>,
-            usuario: {
-                id: <?php echo $usuario->id; ?>,
-                nombre: '<?php echo htmlspecialchars($usuario->nombre); ?>',
-                rol: '<?php echo $usuario->rol; ?>'
-            }
-        };
-        
-        // Inicializar dashboard
-        document.addEventListener('DOMContentLoaded', function() {
-            DashboardApp.init(DASHBOARD_CONFIG);
-        });
-    </script>
-</body>
-</html>
+    <?php include __DIR__ . '/partials/footer.php'; ?>
                         <a class="nav-link" href="<?php echo BASE_URL; ?>/reportes">
                             <i class="fas fa-chart-bar me-1"></i> Reportes
                         </a>
@@ -702,13 +680,4 @@ $pageTitle = 'Dashboard Principal';
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="<?php echo ASSETS_URL; ?>/js/dashboard.js"></script>
-    
-    <script>
-        // Datos para el gráfico de actividad
-        const activityData = <?php echo json_encode($estadisticasMovimientos['actividad_diaria'] ?? []); ?>;
-    </script>
-</body>
-</html>
+    <?php include __DIR__ . '/partials/footer.php'; ?>

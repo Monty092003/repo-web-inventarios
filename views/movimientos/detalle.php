@@ -26,65 +26,14 @@ try {
 $pageTitle = 'Detalle de Movimiento';
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $pageTitle; ?> - <?php echo APP_NAME; ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="<?php echo BASE_URL; ?>/assets/css/app.css" rel="stylesheet">
-    <link href="<?php echo BASE_URL; ?>/assets/css/movimientos.css" rel="stylesheet">
-    <style>
-        .detail-card {
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s ease;
-        }
-        
-        .detail-card:hover {
-            transform: translateY(-2px);
-        }
-        
-        .detail-label {
-            font-weight: 600;
-            color: #495057;
-            margin-bottom: 5px;
-        }
-        
-        .detail-value {
-            font-size: 1.1rem;
-            color: #212529;
-            margin-bottom: 15px;
-        }
-        
-        .movement-type-badge {
-            font-size: 1rem;
-            padding: 8px 16px;
-            border-radius: 20px;
-        }
-        
-        .timeline-item {
-            border-left: 3px solid #dee2e6;
-            padding-left: 20px;
-            margin-bottom: 20px;
-            position: relative;
-        }
-        
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -6px;
-            top: 0;
-            width: 9px;
-            height: 9px;
-            background: #007bff;
-            border-radius: 50%;
-        }
-    </style>
-</head>
-<body>
+<?php 
+$pageTitle = '<?php echo $pageTitle; ?> - <?php echo APP_NAME; ?>';
+
+
+
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include '../views/layouts/navbar.php'; ?>
 
@@ -280,35 +229,4 @@ $pageTitle = 'Detalle de Movimiento';
     </div>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        function exportarPDF() {
-            // Implementar exportación a PDF
-            alert('Función de exportación en desarrollo');
-        }
-
-        function corregirMovimiento(id) {
-            if (confirm('¿Está seguro de que desea corregir este movimiento?')) {
-                // Implementar corrección de movimiento
-                alert('Función de corrección en desarrollo');
-            }
-        }
-
-        // Atajos de teclado
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey) {
-                switch(e.key) {
-                    case 'p':
-                        e.preventDefault();
-                        window.print();
-                        break;
-                    case 'b':
-                        e.preventDefault();
-                        window.location.href = '<?php echo BASE_URL; ?>/movimientos';
-                        break;
-                }
-            }
-        });
-    </script>
-</body>
-</html>
+    <?php include __DIR__ . '/../partials/footer.php'; ?>

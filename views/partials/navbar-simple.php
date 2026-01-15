@@ -87,8 +87,8 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-cayejero">
     <div class="container-fluid">
-        <a class="navbar-brand d-flex align-items-center" href="/app-web-Enciso/public/dashboard">
-            <img src="/assets/images/logo_app.png" alt="Cayejero" class="navbar-logo">
+        <a class="navbar-brand d-flex align-items-center" href="<?php echo url('dashboard'); ?>">
+            <img src="<?php echo asset('images/logo_app.png'); ?>" alt="Cayejero" class="navbar-logo">
         </a>
         
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -98,23 +98,22 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="/app-web-Enciso/public/dashboard">
+                    <a class="nav-link" href="<?php echo url('dashboard'); ?>">
                         <i class="fas fa-tachometer-alt me-1"></i> Dashboard
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/app-web-Enciso/public/inventario">
+                    <a class="nav-link" href="<?php echo url('inventario'); ?>">
                         <i class="fas fa-boxes me-1"></i> Inventario
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link position-relative" href="/app-web-Enciso/public/reportes">
+                    <a class="nav-link position-relative" href="<?php echo url('reportes'); ?>">
                         <i class="fas fa-chart-bar me-1"></i> Reportes
                         <?php
                         // Verificar alertas críticas
                         try {
-                            $pdo = new PDO("mysql:host=localhost;dbname=inventario_utensilios;charset=utf8mb4", 'root', '');
-                            $stmt = $pdo->query("SELECT COUNT(*) as criticas FROM utensilios WHERE activo = 1 AND cantidad_disponible = 0");
+                            $stmt = db()->query("SELECT COUNT(*) as criticas FROM utensilios WHERE activo = 1 AND cantidad_disponible = 0");
                             $alertas_criticas = $stmt->fetchColumn();
                             
                             if ($alertas_criticas > 0): ?>
@@ -130,7 +129,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/app-web-Enciso/public/usuarios">
+                    <a class="nav-link" href="<?php echo url('usuarios'); ?>">
                         <i class="fas fa-users me-1"></i> Usuarios
                     </a>
                 </li>
@@ -161,7 +160,7 @@
                         </span>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="/app-web-Enciso/public/logout">
+                        <li><a class="dropdown-item" href="<?php echo url('logout'); ?>">
                             <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
                         </a></li>
                     </ul>

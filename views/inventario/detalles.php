@@ -5,24 +5,20 @@
 
 // Verificar autenticación
 if (!isset($_SESSION['usuario_id'])) {
-    header('Location: /app-web-Enciso/public/login');
-    exit;
+    redirect('login');
 }
 
 // Obtener ID del utensilio
 $utensilio_id = $_GET['id'] ?? null;
 if (!$utensilio_id) {
     $_SESSION['error'] = 'ID de utensilio no válido';
-    header('Location: /app-web-Enciso/public/inventario');
-    exit;
+    redirect('inventario');
 }
 
 try {
-    $pdo = new PDO("mysql:host=localhost;dbname=inventario_utensilios;charset=utf8mb4", 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
     // Obtener datos del utensilio
-    $stmt = $pdo->prepare("SELECT * FROM utensilios WHERE id = ?");
+    $stmt = db()->prepare("SELECT * FROM utensilios WHERE id = ?");
     $stmt->execute([$utensilio_id]);
     $utensilio = $stmt->fetch(PDO::FETCH_ASSOC);
     
@@ -33,14 +29,14 @@ try {
     }
     
     // Obtener todos los movimientos
-    $stmt = $pdo->prepare("SELECT m.*, u.nombre as usuario_nombre FROM movimientos_inventario m 
+    $stmt = db()->prepare("SELECT m.*, u.nombre as usuario_nombre FROM movimientos_inventario m 
                            LEFT JOIN usuarios u ON m.usuario_id = u.id 
                            WHERE m.utensilio_id = ? ORDER BY m.fecha_movimiento DESC LIMIT 50");
     $stmt->execute([$utensilio_id]);
     $movimientos = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     // Estadísticas simplificadas
-    $stmt = $pdo->prepare("SELECT 
+    $stmt = db()->prepare("SELECT 
         COUNT(*) as total_movimientos,
         SUM(CASE WHEN tipo_movimiento = 'entrada' THEN cantidad ELSE 0 END) as total_entradas,
         SUM(CASE WHEN tipo_movimiento = 'salida' THEN cantidad ELSE 0 END) as total_salidas
@@ -71,223 +67,14 @@ function getBadgeClass($tipo) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalles del Utensilio - Sistema CAYEJERO</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="../../assets/css/dashboard.css?v=20251210005" rel="stylesheet">
-    <link href="../../assets/css/utensilios.css?v=20251210005" rel="stylesheet">
-    <link href="../../assets/css/form-utensilio.css?v=20251210005" rel="stylesheet">
-    <style>
-        /* CAYEJERO - Forzar tema oscuro */
-        body, html { background: #0a0a0a !important; }
-        .container-fluid { background: #0a0a0a !important; }
-        
-        /* FORZAR TEXTOS VISIBLES SIEMPRE - Tamaño normal */
-        .card-body * { 
-            color: #ffffff !important; 
-            font-weight: 700 !important;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 1) !important;
-        }
-        
-        /* Primera columna (labels) en DORADO MUY BRILLANTE */
-        .card-body .row > div:first-child,
-        .card-body .row > .col-md-6:first-child,
-        .card-body .col:first-child { 
-            color: #FFD700 !important; 
-            font-weight: 800 !important;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 1), 0 0 10px rgba(255, 215, 0, 0.5) !important;
-        }
-        
-        /* Segunda columna (valores) en BLANCO BRILLANTE */
-        .card-body .row > div:last-child,
-        .card-body .row > .col-md-6:last-child,
-        .card-body .col:last-child { 
-            color: #ffffff !important; 
-            font-weight: 700 !important;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 1) !important;
-        }
-        
-        /* Navbar */
-        .navbar { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important; border-bottom: 3px solid #FF8C00 !important; min-height: 80px !important; }
-        .navbar-logo { height: 70px !important; filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.5)); }
-        .navbar .nav-link { color: #FFD700 !important; font-weight: 600 !important; transition: all 0.3s; }
-        .navbar .nav-link:hover { color: #FF8C00 !important; transform: translateY(-2px); }
-        .navbar .nav-link i { color: #FF8C00 !important; }
-        
-        /* Cards */
-        .card { background: #1a1a1a !important; border: 2px solid rgba(255, 140, 0, 0.3) !important; }
-        .card-body { background: #1a1a1a !important; }
-        .card-header { background: linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(255, 215, 0, 0.3)) !important; color: #FFD700 !important; border-bottom: 2px solid #FF8C00 !important; }
-        
-        /* Textos */
-        h1, h2, h3, h4, h5, h6 { color: #FFD700 !important; font-weight: 800 !important; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); }
-        label, .form-label { color: #FFD700 !important; font-weight: 600 !important; }
-        p, span, small, .text-muted { color: #e0e0e0 !important; }
-        strong { color: #FFD700 !important; }
-        
-        /* Tablas */
-        .table { background: #1a1a1a !important; }
-        .table thead th { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important; color: #FFD700 !important; border-bottom: 2px solid #FF8C00 !important; }
-        .table tbody tr { background: #1a1a1a !important; }
-        .table tbody tr:nth-child(even) { background: #2d2d2d !important; }
-        .table tbody tr:hover { background: rgba(255, 140, 0, 0.3) !important; }
-        .table tbody td { color: #ffffff !important; }
-        
-        /* Alertas */
-        .alert { background: rgba(26, 26, 26, 0.9) !important; border: 2px solid rgba(255, 140, 0, 0.3) !important; color: #fff !important; }
-        
-        /* Botones */
-        .btn-primary { background: linear-gradient(135deg, #FF8C00, #FFD700) !important; border: none !important; color: #000 !important; font-weight: 700 !important; }
-        .btn-secondary { background: #5a6268 !important; color: #fff !important; }
-        .btn-success { background: linear-gradient(135deg, #28a745, #20c997) !important; border: none !important; }
-        .btn-warning { background: linear-gradient(135deg, #ffc107, #FF8C00) !important; border: none !important; color: #000 !important; }
-        .btn-danger { background: linear-gradient(135deg, #dc3545, #c82333) !important; border: none !important; }
-        .btn-info { background: linear-gradient(135deg, #17a2b8, #138496) !important; border: none !important; }
-        .badge { font-weight: 700 !important; }
-        
-        /* Tarjetas de estadísticas */
-        .stat-card {
-            background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 215, 0, 0.2)) !important;
-            border: 2px solid rgba(255, 140, 0, 0.4) !important;
-            transition: transform 0.2s;
-        }
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(255, 140, 0, 0.4) !important;
-        }
-        
-        /* Forzar fondo oscuro en TODOS los elementos */
-        * { background-color: transparent !important; }
-        body * { background-color: transparent !important; }
-        
-        /* Excepciones que SÍ deben tener fondo */
-        body, html { background-color: #0a0a0a !important; }
-        .card { background-color: #1a1a1a !important; }
-        .card-body { background-color: #1a1a1a !important; }
-        .card-header { background: linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(255, 215, 0, 0.3)) !important; }
-        .navbar { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important; }
-        .form-control, .form-select, textarea { background-color: rgba(45, 45, 45, 0.8) !important; }
-        .btn { background: inherit !important; }
-        .table thead th { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important; }
-        .table tbody tr { background-color: #1a1a1a !important; }
-        .table tbody tr:nth-child(even) { background-color: #2d2d2d !important; }
-        .badge { background: inherit !important; }
-        .alert { background-color: rgba(26, 26, 26, 0.9) !important; }
-        .stat-card { background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 215, 0, 0.2)) !important; }
-        
-        /* Forzar color de texto en todo */
-        .row, .col, div[class*="col-"] { color: #e0e0e0 !important; }
-        
-        /* DL (Definition List) para información - Mejorado y MUY VISIBLE */
-        dl, dt, dd { color: #ffffff !important; font-size: 1.2em !important; }
-        dt { 
-            color: #FFD700 !important; 
-            font-weight: 900 !important; 
-            font-size: 1.3em !important; 
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 1) !important;
-        }
-        dd { 
-            color: #ffffff !important; 
-            font-weight: 700 !important;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 1) !important;
-        }
-        
-        /* LABELS Y TÍTULOS MUY BRILLANTES */
-        .card-body strong:first-child,
-        .row > div > strong,
-        .col strong {
-            color: #FFD700 !important;
-            font-weight: 900 !important;
-            font-size: 1.2em !important;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 1), 0 0 10px rgba(255, 215, 0, 0.5) !important;
-        }
-        
-        /* Cambiar cuadro azul a estilo CAYEJERO */
-        .bg-primary, .bg-info, .text-bg-primary, .text-bg-info {
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            color: #000000 !important;
-            border: 2px solid #FF8C00 !important;
-        }
-        
-        /* Números grandes en tarjetas */
-        .display-1, .display-2, .display-3, .display-4 {
-            color: #FFD700 !important;
-            font-weight: 900 !important;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
-        }
-        
-        /* Mejorar TODOS los textos con efecto gaming */
-        .card-body p, .card-body span, .card-body div {
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8) !important;
-        }
-        
-        /* Etiquetas y labels más visibles - CAYEJERO */
-        .text-muted {
-            color: #FFD700 !important;
-            font-weight: 800 !important;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9) !important;
-        }
-        
-        /* Forzar estilos en cards */
-        .card .row div {
-            color: #ffffff !important;
-            font-weight: 700 !important;
-        }
-        
-        /* IDs y valores importantes */
-        .card strong, .card b {
-            color: #FFD700 !important;
-            font-weight: 900 !important;
-            text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.9) !important;
-        }
-        
-        /* Todos los textos dentro de cards con más contraste */
-        .card * {
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8) !important;
-        }
-        
-        /* Timeline */
-        .timeline {
-            position: relative;
-            background: transparent !important;
-        }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 30px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: #dee2e6;
-        }
-        .timeline-item {
-            position: relative;
-            margin-bottom: 2rem;
-            padding-left: 70px;
-        }
-        .timeline-icon {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: white;
-            border: 3px solid #dee2e6;
-        }
-    </style>
-</head>
-<body>
+<?php 
+$pageTitle = 'Detalles del Utensilio - Sistema CAYEJERO';
+
+
+
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include __DIR__ . '/../partials/navbar-simple.php'; ?>
     
@@ -530,6 +317,4 @@ function getBadgeClass($tipo) {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <?php include __DIR__ . '/../partials/footer.php'; ?>

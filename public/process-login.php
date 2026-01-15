@@ -3,49 +3,46 @@
  * PROCESADOR DE LOGIN LIMPIO Y DIRECTO
  */
 
-// Ya no iniciar sesión aquí - se hace en el router
+// Cargar configuración si no está cargada
+if (!defined('BASE_URL')) {
+    require_once __DIR__ . '/../config/config.php';
+}
 
 // Solo procesar si es POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /app-web-Enciso/public/login');
-    exit;
+    redirect('login');
 }
 
 try {
     $email = $_POST['email'] ?? '';
-    $password = $_POST['password'] ?? '';
+    $user_password = $_POST['password'] ?? '';
     
-    if (empty($email) || empty($password)) {
+    if (empty($email) || empty($user_password)) {
         throw new Exception('Por favor ingrese email y contraseña');
     }
     
-    // Conexión directa a BD
-    $host = 'localhost';
-    $dbname = 'inventario_utensilios';
-    $username = 'root';
-    $db_password = '';
-    
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $db_password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
-    // Buscar usuario
-    $stmt = $pdo->prepare("SELECT * FROM usuarios WHERE email = ? AND activo = 1");
+    // Buscar usuario usando el helper db()
+    $stmt = db()->prepare("SELECT * FROM usuarios WHERE email = ? AND activo = 1");
     $stmt->execute([$email]);
     $usuario = $stmt->fetch();
     
-    if ($usuario && password_verify($password, $usuario['password_hash'])) {
-        // Login exitoso
+    if ($usuario && password_verify($user_password, $usuario['password_hash'])) {
+        // Login exitoso - guardar en sesión
         $_SESSION['usuario_id'] = $usuario['id'];
         $_SESSION['usuario_nombre'] = $usuario['nombre'];
         $_SESSION['usuario_email'] = $usuario['email'];
         $_SESSION['usuario_rol'] = $usuario['rol'];
+        $_SESSION['last_activity'] = time();
         
         // Actualizar último acceso
-        $stmt = $pdo->prepare("UPDATE usuarios SET ultimo_acceso = NOW() WHERE id = ?");
+        $stmt = db()->prepare("UPDATE usuarios SET ultimo_acceso = NOW() WHERE id = ?");
         $stmt->execute([$usuario['id']]);
         
+        // Forzar guardado de sesión antes de redirigir
+        session_write_close();
+        
         // Redirección inmediata
-        header('Location: /app-web-Enciso/public/dashboard');
+        header('Location: ' . url('dashboard'));
         exit;
         
     } else {
@@ -54,7 +51,6 @@ try {
     
 } catch (Exception $e) {
     $_SESSION['error'] = $e->getMessage();
-    header('Location: /app-web-Enciso/public/login');
-    exit;
+    redirect('login');
 }
 ?>

@@ -5,8 +5,7 @@
 
 // Verificar autenticación
 if (!isset($_SESSION['usuario_id'])) {
-    header('Location: /app-web-Enciso/public/login');
-    exit;
+    redirect('login');
 }
 
 // Obtener configuración de base de datos
@@ -16,10 +15,8 @@ require_once __DIR__ . '/../../config/config.php';
 $usuario_id = isset($_GET['id']) ? intval($_GET['id']) : $_SESSION['usuario_id'];
 
 try {
-    $pdo = new PDO($dsn, $username, $password, $options);
-    
     // Obtener datos del usuario
-    $stmt = $pdo->prepare("
+    $stmt = db()->prepare("
         SELECT u.*, 
                COUNT(m.id) as total_movimientos,
                MAX(m.fecha_movimiento) as ultimo_movimiento,
@@ -38,7 +35,7 @@ try {
     }
     
     // Obtener estadísticas de actividad del usuario
-    $stmt = $pdo->prepare("
+    $stmt = db()->prepare("
         SELECT 
             DATE(m.fecha_movimiento) as fecha,
             COUNT(*) as movimientos
@@ -53,7 +50,7 @@ try {
     $actividad_reciente = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     // Obtener últimos movimientos del usuario
-    $stmt = $pdo->prepare("
+    $stmt = db()->prepare("
         SELECT m.*, u.nombre as utensilio_nombre, u.categoria
         FROM movimientos_inventario m
         LEFT JOIN utensilios u ON m.utensilio_id = u.id
@@ -69,166 +66,14 @@ try {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil de Usuario - Sistema de Gestión</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        /* === TEMA CAYEJERO GAMING === */
-        * {
-            background-color: transparent !important;
-        }
-        
-        body, html {
-            background: #0a0a0a !important;
-            min-height: 100vh;
-            color: #ffffff !important;
-        }
-        
-        .card {
-            background: #1a1a1a !important;
-            border: 2px solid rgba(255, 140, 0, 0.3) !important;
-            border-radius: 15px !important;
-            box-shadow: 0 8px 32px rgba(255, 140, 0, 0.1) !important;
-        }
-        
-        .card-header {
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            color: #000000 !important;
-            font-weight: 800 !important;
-            border-radius: 13px 13px 0 0 !important;
-            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
-        }
-        
-        h1, h2, h3, h4, h5, h6 {
-            color: #FFD700 !important;
-            font-weight: 800 !important;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-        }
-        
-        .profile-avatar {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            color: #000000 !important;
-            margin: 0 auto 20px;
-            font-weight: 900;
-            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
-        }
-        
-        .stat-card {
-            background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 215, 0, 0.2)) !important;
-            border: 2px solid rgba(255, 140, 0, 0.4) !important;
-            color: white;
-            border-radius: 12px !important;
-            padding: 20px !important;
-            text-align: center;
-        }
-        
-        .stat-card h3 {
-            color: #FFD700 !important;
-            font-weight: 800 !important;
-        }
-        
-        .stat-card p {
-            color: #ffffff !important;
-            font-weight: 600 !important;
-        }
-        
-        .activity-item {
-            border-left: 3px solid #FF8C00 !important;
-            padding-left: 15px;
-            margin-bottom: 15px;
-        }
-        
-        .badge {
-            font-weight: 700 !important;
-            padding: 6px 12px !important;
-        }
-        
-        .badge-role {
-            font-size: 14px;
-            padding: 8px 16px;
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            color: #000000 !important;
-        }
-        
-        .badge.bg-success {
-            background: #28a745 !important;
-            color: #ffffff !important;
-        }
-        
-        .badge.bg-danger {
-            background: #dc3545 !important;
-            color: #ffffff !important;
-        }
-        
-        .badge.bg-primary {
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            color: #000000 !important;
-        }
-        
-        .table {
-            background: #1a1a1a !important;
-        }
-        
-        .table thead {
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-        }
-        
-        .table thead th {
-            color: #000000 !important;
-            font-weight: 800 !important;
-            background: transparent !important;
-        }
-        
-        .table tbody tr {
-            background-color: #1a1a1a !important;
-            border-bottom: 1px solid rgba(255, 140, 0, 0.2) !important;
-        }
-        
-        .table tbody tr:nth-child(even) {
-            background-color: #2d2d2d !important;
-        }
-        
-        .table tbody td {
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            background: transparent !important;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            border: none !important;
-            color: #000000 !important;
-            font-weight: 700 !important;
-        }
-        
-        .btn-warning {
-            background: #FFD700 !important;
-            color: #000000 !important;
-            font-weight: 700 !important;
-        }
-        
-        .text-primary {
-            color: #FFD700 !important;
-        }
-        
-        .text-muted {
-            color: #999999 !important;
-        }
-    </style>
-</head>
-<body>
+<?php 
+$pageTitle = 'Perfil de Usuario - Sistema de Gestión';
+
+
+
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include __DIR__ . '/../partials/navbar-simple.php'; ?>
     
@@ -463,6 +308,4 @@ try {
         <?php endif; ?>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <?php include __DIR__ . '/../partials/footer.php'; ?>

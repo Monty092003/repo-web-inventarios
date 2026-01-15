@@ -5,8 +5,7 @@
 
 // Verificar autenticación (ya verificada en router, pero por seguridad)
 if (!isset($_SESSION['usuario_id'])) {
-    header('Location: /app-web-Enciso/public/login');
-    exit;
+    redirect('login');
 }
 
 # Obtener parámetros de filtro
@@ -15,8 +14,6 @@ $categoria_filtro = $_GET['categoria'] ?? '';
 
 // Obtener datos del inventario con filtros
 try {
-    $pdo = new PDO("mysql:host=localhost;dbname=inventario_utensilios;charset=utf8mb4", 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
     // Construir consulta con filtros
     $sql = "SELECT * FROM utensilios WHERE activo = 1";
@@ -35,12 +32,12 @@ try {
     
     $sql .= " ORDER BY categoria, nombre";
     
-    $stmt = $pdo->prepare($sql);
+    $stmt = db()->prepare($sql);
     $stmt->execute($params);
     $utensilios = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     // Obtener categorías únicas para el select
-    $stmt = $pdo->query("SELECT DISTINCT categoria FROM utensilios WHERE activo = 1 ORDER BY categoria");
+    $stmt = db()->query("SELECT DISTINCT categoria FROM utensilios WHERE activo = 1 ORDER BY categoria");
     $categorias = $stmt->fetchAll(PDO::FETCH_COLUMN);
     
 
@@ -59,18 +56,14 @@ function highlightSearch($text, $search) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventario - Sistema CAYEJERO</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="../../assets/css/dashboard.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <link href="../../assets/css/utensilios.css?v=<?php echo time(); ?>" rel="stylesheet">
-</head>
-<body>
+<?php 
+$pageTitle = 'Inventario - Sistema CAYEJERO';
+
+
+
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include __DIR__ . '/../partials/navbar-simple.php'; ?>
     
@@ -426,131 +419,4 @@ function highlightSearch($text, $search) {
             </main>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-        // Búsqueda en tiempo real con debounce (DESHABILITADA - solo manual)
-        let searchTimeout;
-        const searchInput = document.querySelector('input[name="buscar"]');
-        
-        if (searchInput) {
-            // Búsqueda solo al presionar Enter o al hacer clic en Filtrar
-            searchInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    this.form.submit();
-                }
-            });
-            
-            // Mantener focus después de cargar la página si hay búsqueda activa
-            if (searchInput.value.trim() !== '') {
-                searchInput.classList.add('border-primary');
-                setTimeout(() => {
-                    searchInput.focus();
-                    // Posicionar cursor al final
-                    const len = searchInput.value.length;
-                    searchInput.setSelectionRange(len, len);
-                }, 100);
-            }
-            
-            // Agregar indicador visual cuando hay texto
-            searchInput.addEventListener('input', function() {
-                if (this.value.trim() !== '') {
-                    this.classList.add('border-warning');
-                    this.classList.remove('border-primary');
-                } else {
-                    this.classList.remove('border-warning', 'border-primary');
-                }
-            });
-        }
-        
-        // Efecto hover en filas de la tabla
-        document.querySelectorAll('tbody tr').forEach(row => {
-            if (!row.querySelector('.text-center')) { // No aplicar a filas de "sin resultados"
-                row.addEventListener('mouseenter', function() {
-                    this.style.transform = 'scale(1.01)';
-                    this.style.transition = 'transform 0.2s';
-                });
-                
-                row.addEventListener('mouseleave', function() {
-                    this.style.transform = 'scale(1)';
-                });
-            }
-        });
-        
-        // Mostrar loading durante filtros
-        document.querySelectorAll('select[name="categoria"], select[name="estado"]').forEach(select => {
-            select.addEventListener('change', function() {
-                // Mostrar indicador de carga
-                const form = this.closest('form');
-                const submitBtn = form.querySelector('button[type="submit"]');
-                const originalText = submitBtn.innerHTML;
-                
-                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Filtrando...';
-                submitBtn.disabled = true;
-                
-                // Enviar formulario
-                setTimeout(() => {
-                    form.submit();
-                }, 100);
-            });
-        });
-        
-        // Limpiar búsqueda con Escape
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && searchInput === document.activeElement) {
-                searchInput.value = '';
-                searchInput.form.submit();
-            }
-        });
-        
-        // Auto-focus en campo de búsqueda con Ctrl+F
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && e.key === 'f') {
-                e.preventDefault();
-                searchInput.focus();
-                searchInput.select();
-            }
-        });
-        
-        // Función para filtrar por estado de stock
-        function filtrarPorStock(tipo) {
-            const filas = document.querySelectorAll('tbody tr:not(.no-hover)');
-            
-            filas.forEach(fila => {
-                const stockCell = fila.querySelector('td:nth-child(4)'); // Columna de cantidad
-                const esVisible = determinarVisibilidadSegunStock(stockCell, tipo);
-                
-                fila.style.display = esVisible ? '' : 'none';
-            });
-            
-            // Actualizar botones activos
-            document.querySelectorAll('.btn-group-sm .btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-        }
-        
-        function determinarVisibilidadSegunStock(stockCell, tipo) {
-            if (!stockCell) return false;
-            
-            const texto = stockCell.textContent;
-            const tieneAgotado = texto.includes('AGOTADO');
-            const tieneStockBajo = texto.includes('STOCK BAJO');
-            const esStockOK = !tieneAgotado && !tieneStockBajo && texto.includes('disponibles');
-            
-            switch(tipo) {
-                case 'agotado':
-                    return tieneAgotado;
-                case 'bajo':
-                    return tieneStockBajo;
-                case 'ok':
-                    return esStockOK;
-                case 'todos':
-                default:
-                    return true;
-            }
-        }
-    </script>
-</body>
-</html>
+    <?php include __DIR__ . '/../partials/footer.php'; ?>

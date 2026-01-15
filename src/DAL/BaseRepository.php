@@ -2,14 +2,19 @@
 
 /**
  * Repositorio base con funciones comunes
+ * Recibe Database por inyección de dependencias
  */
 abstract class BaseRepository {
     protected $db;
     protected $table;
     protected $model;
 
-    public function __construct() {
-        $this->db = Database::getInstance();
+    /**
+     * Constructor con inyección de dependencias
+     * @param Database $database Instancia de Database
+     */
+    public function __construct(Database $database) {
+        $this->db = $database;
     }
 
     /**

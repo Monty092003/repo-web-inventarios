@@ -36,11 +36,12 @@ CREATE TABLE utensilios (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nombre VARCHAR(100) NOT NULL,
     tipo ENUM('cuchillo', 'sarten', 'olla', 'utensilio_menor', 'electrodomestico', 'otro') NOT NULL,
+    categoria VARCHAR(50), -- Alias para tipo, usado en el código
     descripcion TEXT,
     cantidad_total INT NOT NULL DEFAULT 0,
     cantidad_disponible INT NOT NULL DEFAULT 0,
     cantidad_minima INT NOT NULL DEFAULT 1,
-    estado ENUM('excelente', 'bueno', 'regular', 'malo', 'en_revision', 'fuera_servicio') DEFAULT 'bueno',
+    estado ENUM('excelente', 'bueno', 'regular', 'malo', 'en_revision', 'fuera_servicio', 'disponible') DEFAULT 'bueno',
     ubicacion VARCHAR(100) NOT NULL,
     precio_unitario DECIMAL(10,2) DEFAULT 0.00,
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -50,6 +51,7 @@ CREATE TABLE utensilios (
     
     INDEX idx_nombre (nombre),
     INDEX idx_tipo (tipo),
+    INDEX idx_categoria (categoria),
     INDEX idx_estado (estado),
     INDEX idx_ubicacion (ubicacion),
     INDEX idx_activo (activo),
@@ -101,6 +103,28 @@ CREATE TABLE reportes_generados (
     INDEX idx_tipo_reporte (tipo_reporte),
     INDEX idx_usuario (usuario_id),
     INDEX idx_fecha_generacion (fecha_generacion)
+);
+
+-- ===============================================
+-- TABLA: movimientos_inventario
+-- ===============================================
+CREATE TABLE movimientos_inventario (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    utensilio_id INT NOT NULL,
+    tipo_movimiento ENUM('entrada', 'salida') NOT NULL,
+    cantidad INT NOT NULL,
+    motivo VARCHAR(255),
+    observaciones TEXT,
+    usuario_id INT,
+    fecha_movimiento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (utensilio_id) REFERENCES utensilios(id) ON DELETE CASCADE,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL,
+    
+    INDEX idx_utensilio (utensilio_id),
+    INDEX idx_tipo_movimiento (tipo_movimiento),
+    INDEX idx_usuario (usuario_id),
+    INDEX idx_fecha_movimiento (fecha_movimiento)
 );
 
 -- ===============================================

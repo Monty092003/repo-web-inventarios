@@ -195,7 +195,7 @@ class AuthService {
         $this->validarPassword($passwordNueva, $confirmarPassword);
 
         // Cambiar contraseña
-        $nuevoHash = password_hash($passwordNueva, PASSWORD_HASH_ALGO);
+        $nuevoHash = password_hash($passwordNueva, PASSWORD_DEFAULT);
         $resultado = $this->usuarioRepo->cambiarPassword($usuario->id, $nuevoHash);
 
         if ($resultado) {
@@ -284,7 +284,7 @@ class AuthService {
 
         $tiempoInactividad = time() - ($_SESSION['last_activity'] ?? 0);
         
-        if ($tiempoInactividad > SESSION_LIFETIME) {
+        if ($tiempoInactividad > SESSION_TIMEOUT) {
             $this->logout();
             return false;
         }

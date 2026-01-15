@@ -25,7 +25,7 @@ class ReporteService {
     public function generarReporteInventario($formato = 'array') {
         $this->authService->verificarPermiso('reportes_ver');
         
-        $utensilios = $this->utensilioRepo->getConDetalles();
+        $utensilios = $this->utensilioRepo->getActivos();
         $data = [];
         
         $totalItems = 0;
@@ -357,11 +357,12 @@ class ReporteService {
     public function exportarCSV($data, $filename) {
         $this->authService->verificarPermiso('reportes_exportar');
         
-        $filepath = REPORTS_PATH . '/' . $filename . '_' . date('Y-m-d_H-i-s') . '.csv';
+        $reportsPath = __DIR__ . '/../../storage/reports';
+        $filepath = $reportsPath . '/' . $filename . '_' . date('Y-m-d_H-i-s') . '.csv';
         
         // Crear directorio si no existe
-        if (!is_dir(REPORTS_PATH)) {
-            mkdir(REPORTS_PATH, 0755, true);
+        if (!is_dir($reportsPath)) {
+            mkdir($reportsPath, 0755, true);
         }
         
         $file = fopen($filepath, 'w');

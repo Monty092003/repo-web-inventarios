@@ -5,8 +5,7 @@
 
 // Verificar autenticación
 if (!isset($_SESSION['usuario_id'])) {
-    header('Location: /app-web-Enciso/public/login');
-    exit;
+    redirect('login');
 }
 
 // Obtener configuración de base de datos
@@ -19,8 +18,6 @@ $usuarios_activos = 0;
 $administradores = 0;
 
 try {
-    $pdo = new PDO($dsn, $username, $password, $options);
-    
     // Obtener filtros
     $buscar = $_GET['buscar'] ?? '';
     $rol_filter = $_GET['rol'] ?? '';
@@ -48,7 +45,7 @@ try {
     $where_clause = !empty($where_conditions) ? 'WHERE ' . implode(' AND ', $where_conditions) : '';
     
     // Obtener usuarios
-    $stmt = $pdo->prepare("
+    $stmt = db()->prepare("
         SELECT *, 
                (SELECT COUNT(*) FROM movimientos_inventario WHERE usuario_id = usuarios.id) as total_movimientos,
                CASE WHEN activo = 1 THEN 'activo' ELSE 'inactivo' END as estado
@@ -60,13 +57,13 @@ try {
     $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     // Obtener estadísticas
-    $stmt = $pdo->query("SELECT COUNT(*) as total FROM usuarios");
+    $stmt = db()->query("SELECT COUNT(*) as total FROM usuarios");
     $total_usuarios = $stmt->fetch()['total'];
     
-    $stmt = $pdo->query("SELECT COUNT(*) as total FROM usuarios WHERE activo = 1");
+    $stmt = db()->query("SELECT COUNT(*) as total FROM usuarios WHERE activo = 1");
     $usuarios_activos = $stmt->fetch()['total'];
     
-    $stmt = $pdo->query("SELECT COUNT(*) as total FROM usuarios WHERE rol = 'administrador'");
+    $stmt = db()->query("SELECT COUNT(*) as total FROM usuarios WHERE rol = 'administrador'");
     $administradores = $stmt->fetch()['total'];
     
 } catch (Exception $e) {
@@ -74,265 +71,12 @@ try {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuarios - Sistema de Gestión</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        /* === TEMA CAYEJERO GAMING === */
-        * {
-            background-color: transparent !important;
-        }
-        
-        body, html {
-            background: #0a0a0a !important;
-            min-height: 100vh;
-            color: #ffffff !important;
-            font-family: 'Segoe UI', system-ui, sans-serif !important;
-        }
-        
-        .card {
-            background: #1a1a1a !important;
-            border: 2px solid rgba(255, 140, 0, 0.3) !important;
-            border-radius: 15px !important;
-            box-shadow: 0 8px 32px rgba(255, 140, 0, 0.1) !important;
-        }
-        
-        .card-header {
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            color: #000000 !important;
-            font-weight: 800 !important;
-            border-radius: 13px 13px 0 0 !important;
-            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
-        }
-        
-        h1, h2, h3, h4, h5, h6 {
-            color: #FFD700 !important;
-            font-weight: 800 !important;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            border: none !important;
-            color: #000000 !important;
-            font-weight: 700 !important;
-            padding: 10px 24px !important;
-            transition: all 0.3s ease !important;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px) !important;
-            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4) !important;
-            background: linear-gradient(135deg, #FFD700, #FF8C00) !important;
-        }
-        
-        .btn-warning {
-            background: #FFD700 !important;
-            color: #000000 !important;
-            font-weight: 700 !important;
-            border: none !important;
-        }
-        
-        .btn-danger {
-            background: #dc3545 !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            border: none !important;
-        }
-        
-        .btn-success {
-            background: #28a745 !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            border: none !important;
-        }
-        
-        .form-control, .form-select {
-            background: #2d2d2d !important;
-            border: 2px solid rgba(255, 140, 0, 0.5) !important;
-            color: #ffffff !important;
-            font-weight: 600 !important;
-            border-radius: 8px !important;
-        }
-        
-        .form-control:focus, .form-select:focus {
-            background: #2d2d2d !important;
-            border-color: #FFD700 !important;
-            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25) !important;
-            color: #ffffff !important;
-        }
-        
-        .form-control::placeholder {
-            color: #999999 !important;
-        }
-        
-        .form-label {
-            color: #FFD700 !important;
-            font-weight: 700 !important;
-        }
-        
-        .table {
-            background: #1a1a1a !important;
-            border-radius: 10px !important;
-            overflow: hidden;
-        }
-        
-        .table thead {
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-        }
-        
-        .table thead th {
-            color: #000000 !important;
-            font-weight: 800 !important;
-            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
-            background: transparent !important;
-            border: none !important;
-        }
-        
-        .table tbody tr {
-            background-color: #1a1a1a !important;
-            border-bottom: 1px solid rgba(255, 140, 0, 0.2) !important;
-        }
-        
-        .table tbody tr:nth-child(even) {
-            background-color: #2d2d2d !important;
-        }
-        
-        .table tbody tr:hover {
-            background-color: rgba(255, 140, 0, 0.1) !important;
-        }
-        
-        .table tbody td {
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            background: transparent !important;
-            border: none !important;
-            vertical-align: middle !important;
-        }
-        
-        .badge {
-            font-weight: 700 !important;
-            padding: 6px 12px !important;
-        }
-        
-        .badge.bg-success {
-            background: #28a745 !important;
-            color: #ffffff !important;
-        }
-        
-        .badge.bg-danger {
-            background: #dc3545 !important;
-            color: #ffffff !important;
-        }
-        
-        .badge.bg-primary {
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            color: #000000 !important;
-        }
-        
-        .badge.bg-warning {
-            background: #FFD700 !important;
-            color: #000000 !important;
-        }
-        
-        .stat-card {
-            background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 215, 0, 0.2)) !important;
-            border: 2px solid rgba(255, 140, 0, 0.4) !important;
-            border-radius: 12px !important;
-            padding: 20px !important;
-            text-align: center !important;
-        }
-        
-        .stat-card h3 {
-            color: #FFD700 !important;
-            font-weight: 800 !important;
-            margin: 0 !important;
-        }
-        
-        .stat-card p {
-            color: #ffffff !important;
-            font-weight: 600 !important;
-            margin: 5px 0 0 0 !important;
-        }
-        
-        .alert-success {
-            background: rgba(40, 167, 69, 0.2) !important;
-            border: 2px solid #28a745 !important;
-            color: #ffffff !important;
-        }
-        
-        .alert-danger {
-            background: rgba(220, 53, 69, 0.2) !important;
-            border: 2px solid #dc3545 !important;
-            color: #ffffff !important;
-        }
-        
-        .btn-sm {
-            border-radius: 8px !important;
-            margin: 2px !important;
-            font-weight: 700 !important;
-        }
-        
-        /* === NAVBAR STYLING === */
-        nav.navbar {
-            background: linear-gradient(135deg, #000000, #1a1a1a) !important;
-            border-bottom: 3px solid rgba(255, 140, 0, 0.5) !important;
-        }
-        
-        .navbar-brand, .nav-link {
-            color: #FFD700 !important;
-            font-weight: 700 !important;
-        }
-        
-        .nav-link:hover {
-            color: #FF8C00 !important;
-        }
-        
-        /* === ESTADÍSTICAS === */
-        .card.text-center .card-body {
-            background: #1a1a1a !important;
-            padding: 20px !important;
-        }
-        
-        .card.text-center h4 {
-            color: #FFD700 !important;
-            font-weight: 900 !important;
-            font-size: 2rem !important;
-        }
-        
-        .card.text-center p {
-            color: #ffffff !important;
-            font-weight: 600 !important;
-        }
-        
-        .text-muted {
-            color: #e0e0e0 !important;
-        }
-        
-        .text-success {
-            color: #28a745 !important;
-        }
-        
-        .text-danger {
-            color: #dc3545 !important;
-        }
-        
-        .text-info {
-            color: #17a2b8 !important;
-        }
-        
-        /* === ICONOS === */
-        .fa, .fas, .far {
-            color: inherit !important;
-        }
-    </style>
-</head>
-<body>
+<?php 
+$pageTitle = 'Usuarios - Sistema de Gestión';
+$cssFile = 'dashboard.css';
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include __DIR__ . '/../partials/navbar-simple.php'; ?>
     
@@ -525,6 +269,4 @@ try {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <?php include __DIR__ . '/../partials/footer.php'; ?>

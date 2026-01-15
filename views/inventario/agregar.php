@@ -5,15 +5,12 @@
 
 // Verificar autenticación
 if (!isset($_SESSION['usuario_id'])) {
-    header('Location: /app-web-Enciso/public/login');
-    exit;
+    redirect('login');
 }
 
 // Procesar formulario si es POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        $pdo = new PDO("mysql:host=localhost;dbname=inventario_utensilios;charset=utf8mb4", 'root', '');
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         
         $nombre = $_POST['nombre'] ?? '';
         $descripcion = $_POST['descripcion'] ?? '';
@@ -26,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new Exception('Por favor complete todos los campos requeridos');
         }
         
-        $stmt = $pdo->prepare("INSERT INTO utensilios (nombre, descripcion, categoria, cantidad_total, ubicacion, estado, cantidad_minima) VALUES (?, ?, ?, ?, ?, ?, 5)");
+        $stmt = db()->prepare("INSERT INTO utensilios (nombre, descripcion, categoria, cantidad_total, ubicacion, estado, cantidad_minima) VALUES (?, ?, ?, ?, ?, ?, 5)");
         $stmt->execute([$nombre, $descripcion, $categoria, $cantidad_total, $ubicacion, $estado]);
         
         $_SESSION['success'] = 'Utensilio agregado exitosamente';
@@ -39,18 +36,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agregar Utensilio - Sistema de Inventario</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="../../assets/css/dashboard.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <link href="../../assets/css/utensilios.css?v=<?php echo time(); ?>" rel="stylesheet">
-</head>
-<body>
+<?php 
+$pageTitle = 'Agregar Utensilio - Sistema de Inventario';
+
+
+
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include __DIR__ . '/../partials/navbar-simple.php'; ?>
     
@@ -151,6 +144,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <?php include __DIR__ . '/../partials/footer.php'; ?>

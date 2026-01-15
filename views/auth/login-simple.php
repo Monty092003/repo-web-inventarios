@@ -33,7 +33,7 @@
                         <?php endif; ?>
 
                         <!-- Formulario de login -->
-                        <form id="loginForm" method="POST" action="/app-web-Enciso/public/login">
+                        <form id="loginForm" method="POST" action="">
                             <div class="mb-3">
                                 <label for="email" class="form-label">
                                     <i class="fas fa-envelope me-1"></i>Email

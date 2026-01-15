@@ -5,8 +5,7 @@
 
 // Verificar autenticación
 if (!isset($_SESSION['usuario_id'])) {
-    header('Location: /app-web-Enciso/public/login');
-    exit;
+    redirect('login');
 }
 
 
@@ -15,16 +14,13 @@ $utensilio_id = $_GET['id'] ?? null;
 
 if (!$utensilio_id) {
     $_SESSION['error'] = 'ID de utensilio requerido';
-    header('Location: /app-web-Enciso/public/inventario');
-    exit;
+    redirect('inventario');
 }
 
 try {
-    $pdo = new PDO("mysql:host=localhost;dbname=inventario_utensilios;charset=utf8mb4", 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
     // Obtener datos del utensilio
-    $stmt = $pdo->prepare("SELECT * FROM utensilios WHERE id = ? AND activo = 1");
+    $stmt = db()->prepare("SELECT * FROM utensilios WHERE id = ? AND activo = 1");
     $stmt->execute([$utensilio_id]);
     $utensilio = $stmt->fetch(PDO::FETCH_ASSOC);
     
@@ -70,11 +66,11 @@ try {
         }
         
         // Iniciar transacción
-        $pdo->beginTransaction();
+        db()->beginTransaction();
         
         try {
             // Actualizar cantidades del utensilio
-            $stmt = $pdo->prepare("UPDATE utensilios SET cantidad_total = ?, cantidad_disponible = ?, fecha_actualizacion = NOW() WHERE id = ?");
+            $stmt = db()->prepare("UPDATE utensilios SET cantidad_total = ?, cantidad_disponible = ?, fecha_actualizacion = NOW() WHERE id = ?");
             $stmt->execute([$nueva_cantidad_total, $nueva_cantidad_disponible, $utensilio_id]);
             
             // Registrar movimiento para auditoría
@@ -82,7 +78,7 @@ try {
             $cantidad_movimiento = abs($diferencia);
             
             if ($cantidad_movimiento > 0) {
-                $stmt = $pdo->prepare("
+                $stmt = db()->prepare("
                     INSERT INTO movimientos_inventario 
                     (utensilio_id, tipo, cantidad, motivo, usuario_id, fecha, observaciones) 
                     VALUES (?, ?, ?, ?, ?, NOW(), ?)
@@ -100,14 +96,14 @@ try {
                 ]);
             }
             
-            $pdo->commit();
+            db()->commit();
             
             $_SESSION['success'] = "Stock ajustado exitosamente. {$tipo_ajuste}: {$cantidad_actual} → {$nueva_cantidad_total} unidades";
             header('Location: /app-web-Enciso/public/inventario');
             exit;
             
         } catch (Exception $e) {
-            $pdo->rollback();
+            db()->rollback();
             throw $e;
         }
     }
@@ -117,135 +113,14 @@ try {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ajustar Stock - Sistema CAYEJERO</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="../../assets/css/dashboard.css?v=20251210003" rel="stylesheet">
-    <link href="../../assets/css/utensilios.css?v=20251210003" rel="stylesheet">
-    <link href="../../assets/css/form-utensilio.css?v=20251210003" rel="stylesheet">
-    <style>
-        /* CAYEJERO - Forzar tema oscuro */
-        body, html { background: #0a0a0a !important; }
-        .container-fluid { background: #0a0a0a !important; }
-        
-        /* Navbar */
-        .navbar { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important; border-bottom: 3px solid #FF8C00 !important; min-height: 80px !important; }
-        .navbar-logo { height: 70px !important; filter: drop-shadow(0 0 10px rgba(255, 140, 0, 0.5)); }
-        .navbar .nav-link { color: #FFD700 !important; font-weight: 600 !important; transition: all 0.3s; }
-        .navbar .nav-link:hover { color: #FF8C00 !important; transform: translateY(-2px); }
-        .navbar .nav-link i { color: #FF8C00 !important; }
-        
-        /* Cards */
-        .card { background: #1a1a1a !important; border: 2px solid rgba(255, 140, 0, 0.3) !important; }
-        .card-body { background: #1a1a1a !important; }
-        .card-header { background: linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(255, 215, 0, 0.3)) !important; color: #FFD700 !important; border-bottom: 2px solid #FF8C00 !important; }
-        
-        /* Textos */
-        h1, h2, h3, h4, h5, h6 { color: #FFD700 !important; font-weight: 800 !important; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); }
-        label, .form-label { color: #FFD700 !important; font-weight: 600 !important; }
-        p, span, small, .text-muted { color: #e0e0e0 !important; }
-        
-        /* Formularios */
-        .form-control, .form-select { background: rgba(45, 45, 45, 0.8) !important; border: 2px solid rgba(255, 140, 0, 0.4) !important; color: #fff !important; }
-        .form-control:focus, .form-select:focus { background: rgba(255, 140, 0, 0.15) !important; border-color: #FF8C00 !important; color: #fff !important; }
-        
-        /* Opciones del select */
-        select option { background: #1a1a1a !important; color: #FFD700 !important; font-weight: 600; }
-        select option:checked { background: #FF8C00 !important; color: #000 !important; }
-        
-        /* Alertas */
-        .alert { background: rgba(26, 26, 26, 0.9) !important; border: 2px solid rgba(255, 140, 0, 0.3) !important; color: #fff !important; }
-        
-        /* Botones */
-        .btn-primary { background: linear-gradient(135deg, #FF8C00, #FFD700) !important; border: none !important; color: #000 !important; font-weight: 700 !important; }
-        .btn-secondary { background: #5a6268 !important; color: #fff !important; }
-        .badge { font-weight: 700 !important; }
-        
-        /* Estilos específicos para ajustar stock */
-        .stock-info {
-            background: linear-gradient(135deg, rgba(255, 140, 0, 0.3) 0%, rgba(255, 215, 0, 0.3) 100%) !important;
-            color: #FFD700 !important;
-            border: 2px solid #FF8C00 !important;
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 25px;
-        }
-        
-        .stock-badge {
-            font-size: 1.2em;
-            padding: 0.5em 1em;
-            background: linear-gradient(135deg, #FF8C00, #FFD700) !important;
-            color: #000 !important;
-        }
-        
-        /* Estilos para tipos de ajuste */
-        .tipo-ajuste-card {
-            background: rgba(26, 26, 26, 0.8) !important;
-            border: 2px solid rgba(255, 140, 0, 0.3) !important;
-            color: #FFD700 !important;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .tipo-ajuste-card:hover {
-            border-color: #FF8C00 !important;
-            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4) !important;
-            transform: translateY(-2px);
-        }
-        
-        .tipo-ajuste-card.selected {
-            border-color: #FF8C00 !important;
-            background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 215, 0, 0.2)) !important;
-        }
-        
-        /* Validación en tiempo real */
-        .form-control.valid {
-            border-color: #198754;
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='m2.3 6.73.94-.94 1.93 1.93 4.27-4.27.94.94-5.21 5.21-2.87-2.87z'/%3e%3c/svg%3e");
-            background-repeat: no-repeat;
-            background-position: right calc(.375em + .1875rem) center;
-            background-size: calc(.75em + .375rem) calc(.75em + .375rem);
-        }
-        
-        .form-control.invalid {
-            border-color: #dc3545;
-        }
-        
-        /* Estilos para la calculadora de diferencias */
-        .diferencia-display {
-            font-family: 'Courier New', monospace;
-            font-size: 1.1em;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 15px 0;
-            font-weight: 700;
-        }
-        
-        .diferencia-positiva {
-            background-color: rgba(40, 167, 69, 0.2) !important;
-            border: 2px solid #28a745 !important;
-            color: #4caf50 !important;
-        }
-        
-        .diferencia-negativa {
-            background-color: rgba(220, 53, 69, 0.2) !important;
-            border: 2px solid #dc3545 !important;
-            color: #ff6b6b !important;
-        }
-        
-        .diferencia-neutral {
-            background-color: rgba(255, 140, 0, 0.2) !important;
-            border: 2px solid #FF8C00 !important;
-            color: #FFD700 !important;
-        }
-    </style>
-</head>
-<body>
+<?php 
+$pageTitle = 'Ajustar Stock - Sistema CAYEJERO';
+
+
+
+include __DIR__ . '/../partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include __DIR__ . '/../partials/navbar-simple.php'; ?>
     
@@ -433,148 +308,4 @@ try {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-        let tipoSeleccionado = false;
-        let motivoValido = false;
-        const cantidadActual = <?php echo $utensilio['cantidad_total']; ?>;
-        
-        // Seleccionar tipo de ajuste
-        function seleccionarTipo(tipo) {
-            // Remover selección anterior
-            document.querySelectorAll('.tipo-ajuste-card').forEach(card => {
-                card.classList.remove('selected');
-            });
-            
-            // Seleccionar nuevo tipo
-            event.currentTarget.classList.add('selected');
-            document.getElementById('tipo_ajuste').value = tipo;
-            tipoSeleccionado = true;
-            
-            // Actualizar placeholders según el tipo
-            const motivo = document.getElementById('motivo');
-            switch(tipo) {
-                case 'inventario_fisico':
-                    motivo.placeholder = 'Ej: Inventario físico mensual realizado el [fecha]. Diferencia encontrada debido a...';
-                    break;
-                case 'compra':
-                    motivo.placeholder = 'Ej: Compra a proveedor [nombre] según factura #[número]. Fecha de recepción...';
-                    break;
-                case 'perdida':
-                    motivo.placeholder = 'Ej: Rotura durante el servicio del día [fecha]. Incidente reportado por...';
-                    break;
-                case 'correccion':
-                    motivo.placeholder = 'Ej: Corrección de error en registro anterior. Motivo del error...';
-                    break;
-            }
-            
-            validarFormulario();
-        }
-        
-        // Calcular diferencia en tiempo real
-        function calcularDiferencia() {
-            const nuevaCantidad = parseInt(document.getElementById('nueva_cantidad_total').value) || 0;
-            const diferencia = nuevaCantidad - cantidadActual;
-            
-            // Actualizar display
-            document.getElementById('nueva-cantidad-display').innerHTML = `<strong>${nuevaCantidad}</strong>`;
-            
-            const diferenciaValor = document.getElementById('diferencia-valor');
-            const diferenciaDisplay = document.getElementById('diferencia-display');
-            
-            if (diferencia > 0) {
-                diferenciaValor.innerHTML = `<strong>+${diferencia}</strong> (Entrada)`;
-                diferenciaDisplay.className = 'diferencia-display diferencia-positiva';
-            } else if (diferencia < 0) {
-                diferenciaValor.innerHTML = `<strong>${diferencia}</strong> (Salida)`;
-                diferenciaDisplay.className = 'diferencia-display diferencia-negativa';
-            } else {
-                diferenciaValor.innerHTML = `<strong>0</strong> (Sin cambio)`;
-                diferenciaDisplay.className = 'diferencia-display diferencia-neutral';
-            }
-            
-            validarFormulario();
-        }
-        
-        // Validar motivo - Solo obligatorio y mínimo de caracteres
-        function validarMotivo() {
-            const motivo = document.getElementById('motivo');
-            const contador = document.getElementById('caracteres-actuales');
-            const longitud = motivo.value.trim().length;
-            
-            contador.textContent = longitud;
-            
-            if (longitud >= 10) {
-                motivo.classList.remove('invalid');
-                motivo.classList.add('valid');
-                motivoValido = true;
-            } else {
-                motivo.classList.remove('valid');
-                motivo.classList.add('invalid');
-                motivoValido = false;
-            }
-            
-            validarFormulario();
-        }
-        
-
-        
-        // Validar formulario completo
-        function validarFormulario() {
-            const btnAjustar = document.getElementById('btn-ajustar');
-            
-            if (tipoSeleccionado && motivoValido) {
-                btnAjustar.disabled = false;
-                btnAjustar.classList.remove('btn-secondary');
-                btnAjustar.classList.add('btn-primary');
-                btnAjustar.innerHTML = '<i class="fas fa-save"></i> Ejecutar Ajuste de Stock';
-            } else {
-                btnAjustar.disabled = true;
-                btnAjustar.classList.remove('btn-primary');
-                btnAjustar.classList.add('btn-secondary');
-                btnAjustar.innerHTML = '<i class="fas fa-lock"></i> Complete los campos obligatorios';
-            }
-        }
-        
-        // Confirmación antes de enviar
-        document.getElementById('formAjusteStock').addEventListener('submit', function(e) {
-            const nuevaCantidad = document.getElementById('nueva_cantidad_total').value;
-            const diferencia = parseInt(nuevaCantidad) - cantidadActual;
-            const tipo = document.getElementById('tipo_ajuste').value;
-            const motivo = document.getElementById('motivo').value.trim();
-            
-            // Validación final simple
-            if (!tipo) {
-                alert('Debe seleccionar un tipo de ajuste');
-                e.preventDefault();
-                return;
-            }
-            
-            if (!motivo || motivo.length < 10) {
-                alert('El motivo es obligatorio y debe tener al menos 10 caracteres');
-                e.preventDefault();
-                return;
-            }
-            
-            // Confirmación
-            let mensaje = `¿Confirma el ajuste de stock?\n\n`;
-            mensaje += `Utensilio: <?php echo htmlspecialchars($utensilio['nombre']); ?>\n`;
-            mensaje += `Cantidad actual: ${cantidadActual}\n`;
-            mensaje += `Nueva cantidad: ${nuevaCantidad}\n`;
-            mensaje += `Diferencia: ${diferencia > 0 ? '+' : ''}${diferencia}\n`;
-            mensaje += `Tipo: ${tipo}\n\n`;
-            mensaje += `Esta acción quedará registrada en el historial.`;
-            
-            if (!confirm(mensaje)) {
-                e.preventDefault();
-            }
-        });
-        
-        // Inicializar
-        document.addEventListener('DOMContentLoaded', function() {
-            calcularDiferencia();
-        });
-    </script>
-</body>
-</html>
+    <?php include __DIR__ . '/../partials/footer.php'; ?>

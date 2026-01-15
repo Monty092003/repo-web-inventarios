@@ -1,0 +1,9 @@
+-- Insertar usuarios de prueba
+INSERT INTO usuarios (nombre, email, password_hash, rol, activo) VALUES
+('Administrador del Sistema', 'admin@sistema.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'administrador', 1),
+('Encargado de Cocina', 'encargado@cocina.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'encargado', 1),
+('Auditor General', 'auditor@sistema.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'auditor', 1);
+
+Admin: admin@sistema.com / password
+Encargado: encargado@cocina.com / password
+Auditor: auditor@sistema.com / password

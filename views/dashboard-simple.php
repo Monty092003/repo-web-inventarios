@@ -1,23 +1,20 @@
 <?php
 // Obtener datos reales de la base de datos
 try {
-    $pdo = new PDO("mysql:host=localhost;dbname=inventario_utensilios;charset=utf8mb4", 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
     // Obtener métricas del inventario
-    $stmt = $pdo->query("SELECT 
+    $stmt = db()->query("SELECT 
                             COUNT(*) as tipos_utensilios,
                             COALESCE(SUM(cantidad_total), 0) as items_totales
                          FROM utensilios WHERE activo = 1");
     $metricas = $stmt->fetch();
     
     // Contar alertas (items con stock bajo o agotado)
-    $stmt = $pdo->query("SELECT COUNT(*) as alertas FROM utensilios WHERE cantidad_total <= cantidad_minima AND activo = 1");
+    $stmt = db()->query("SELECT COUNT(*) as alertas FROM utensilios WHERE cantidad_total <= cantidad_minima AND activo = 1");
     $alertas = $stmt->fetch();
     $metricas['alertas_activas'] = $alertas['alertas'];
     
     // Obtener pérdidas recientes (últimos 7 días)
-    $stmt = $pdo->query("SELECT COUNT(*) as perdidas_recientes, COALESCE(SUM(cantidad), 0) as unidades_perdidas 
+    $stmt = db()->query("SELECT COUNT(*) as perdidas_recientes, COALESCE(SUM(cantidad), 0) as unidades_perdidas 
                          FROM movimientos_inventario 
                          WHERE tipo_movimiento = 'salida' 
                          AND fecha_movimiento >= DATE_SUB(NOW(), INTERVAL 7 DAY)");
@@ -26,7 +23,7 @@ try {
     $metricas['unidades_perdidas'] = $perdidas_recientes['unidades_perdidas'];
     
     // Obtener items con más pérdidas
-    $stmt = $pdo->query("SELECT u.nombre, COUNT(m.id) as total_perdidas, SUM(m.cantidad) as unidades_perdidas 
+    $stmt = db()->query("SELECT u.nombre, COUNT(m.id) as total_perdidas, SUM(m.cantidad) as unidades_perdidas 
                          FROM movimientos_inventario m
                          LEFT JOIN utensilios u ON m.utensilio_id = u.id
                          WHERE m.tipo_movimiento = 'salida' 
@@ -49,17 +46,13 @@ try {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Sistema de Inventario CAYEJERO</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="../../assets/css/dashboard.css" rel="stylesheet">
-</head>
-<body>
+<?php 
+$pageTitle = 'Dashboard - Sistema de Inventario CAYEJERO';
+$cssFile = 'dashboard.css';
+$jsFile = 'dashboard.js';
+include __DIR__ . '/partials/header.php'; 
+?>
+
     <!-- Navbar -->
     <?php include __DIR__ . '/partials/navbar-simple.php'; ?>
     
@@ -164,7 +157,7 @@ try {
                                     <i class="fas fa-plus-circle fa-3x mb-3" style="color: #28a745;"></i>
                                     <h5 class="fw-bold" style="color: #FFD700;">Entradas</h5>
                                     <p class="text-muted mb-3">Nuevos items al inventario</p>
-                                    <a href="/app-web-Enciso/public/inventario" class="btn btn-success">
+                                    <a href="<?php echo url('inventario'); ?>" class="btn btn-success">
                                         <i class="fas fa-plus"></i> Agregar
                                     </a>
                                 </div>
@@ -182,7 +175,7 @@ try {
                                     <i class="fas fa-clipboard-list fa-3x mb-3" style="color: #17a2b8;"></i>
                                     <h5 class="fw-bold" style="color: #FFD700;">Trazabilidad</h5>
                                     <p class="text-muted mb-3">Motivos obligatorios</p>
-                                    <a href="/app-web-Enciso/public/reportes" class="btn btn-primary">
+                                    <a href="<?php echo url('reportes'); ?>" class="btn btn-primary">
                                         <i class="fas fa-chart-line"></i> Ver Reportes
                                     </a>
                                 </div>
@@ -240,7 +233,7 @@ try {
                         <i class="fas fa-boxes fa-3x text-primary mb-3"></i>
                         <h6>Ver Inventario</h6>
                         <p class="small text-muted">Gestionar utensilios</p>
-                        <a href="/app-web-Enciso/public/inventario" class="btn btn-primary btn-sm">
+                        <a href="<?php echo url('inventario'); ?>" class="btn btn-primary btn-sm">
                             <i class="fas fa-eye"></i> Acceder
                         </a>
                     </div>
@@ -252,7 +245,7 @@ try {
                         <i class="fas fa-chart-line fa-3x text-danger mb-3"></i>
                         <h6>Reportes de Pérdidas</h6>
                         <p class="small text-muted">Análisis de salidas</p>
-                        <a href="/app-web-Enciso/public/reportes" class="btn btn-danger btn-sm">
+                        <a href="<?php echo url('reportes'); ?>" class="btn btn-danger btn-sm">
                             <i class="fas fa-chart-bar"></i> Ver Reportes
                         </a>
                     </div>
@@ -264,7 +257,7 @@ try {
                         <i class="fas fa-plus fa-3x text-success mb-3"></i>
                         <h6>Agregar Items</h6>
                         <p class="small text-muted">Nuevos utensilios</p>
-                        <a href="/app-web-Enciso/public/inventario/agregar" class="btn btn-success btn-sm">
+                        <a href="<?php echo url('inventario/agregar'); ?>" class="btn btn-success btn-sm">
                             <i class="fas fa-plus"></i> Agregar
                         </a>
                     </div>
@@ -283,6 +276,4 @@ try {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include __DIR__ . '/partials/footer.php'; ?>
