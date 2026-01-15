@@ -1,20 +1,47 @@
-# Archivos de configuración sensibles
-config/config.php
+# Archivos de configuración sensibles (NO ignorar config.php - tiene rutas dinámicas)
+# Solo ignorar si tienes config local separado
+config/local.php
+config/database.local.php
 
-# Caché
+# Archivos de credenciales de prueba
+credenciales.txt
+
+# Caché y storage
 src/cache/*.ser
+storage/cache/*
+storage/logs/*
+storage/reports/*
+!storage/cache/.gitkeep
+!storage/logs/.gitkeep
+!storage/reports/.gitkeep
 *.cache
 
 # Logs
 *.log
+logs/
 
 # Archivos temporales
 temp_*.php
 *.tmp
+test.php
+debug.php
 
 # Dependencias (si usas Composer)
 vendor/
 composer.lock
+
+# Node (futuro)
+node_modules/
+package-lock.json
+
+# Backups
+*.sql.backup
+*.sql.gz
+backup/
+
+# Environment
+.env
+.env.local
 
 # Sistema operativo
 .DS_Store
@@ -27,6 +54,7 @@ desktop.ini
 *.swp
 *.swo
 *~
+*.sublime-*
 
 # Base de datos
 *.sql.backup
